@@ -48,6 +48,9 @@ button:hover, .boton:hover { border-color: var(--tinta); }
 .lista-examenes button { width: 100%; display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
 .lista-examenes span { color: var(--suave); font-size: .9rem; }
 
+.con-tiempo { display: flex; gap: .75rem; align-items: flex-start; padding: .8rem 1rem; background: var(--papel); border: 1px solid var(--linea); border-radius: .6rem; cursor: pointer; }
+.con-tiempo input { width: 1.4rem; height: 1.4rem; margin: .1rem 0 0; flex: none; accent-color: var(--tinta); }
+
 .insignia { display: inline-block; font-size: .8rem; font-weight: 700; line-height: 1; padding: .3rem .5rem; border-radius: .3rem; }
 .insignia.m { background: light-dark(#ffe3c7, #4b2f13); color: light-dark(#7a3b00, #ffc48a); }
 .insignia.w { background: light-dark(#cdeeee, #12393b); color: light-dark(#0a5356, #86dde0); }

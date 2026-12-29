@@ -10,7 +10,7 @@ const guardar = (clave, valor) => {
   try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin almacenamiento la web funciona igual */ }
 };
 
-let examen = leer('ec-examen', null); // { titulo, ids, resp, fin, entregado }
+let examen = leer('ec-examen', null); // { titulo, ids, resp, fin, entregado }; fin = null: sin tiempo
 if (examen?.ids.some((id) => !porId[id])) examen = null; // guardado con un banco de preguntas anterior
 let reloj;
 
@@ -62,7 +62,7 @@ function inicio() {
     <p class="entrada">${PREGUNTAS.length} preguntas contestadas y explicadas de los seis temas.</p>
     <div class="accesos">
       <a href="#/teoria/1"><b>Aprender la teoría</b><span>Empieza aquí si partes de cero: cada tema explicado paso a paso, con dibujos y ejemplos.</span></a>
-      <a href="#/simulacro"><b>Hacer un simulacro</b><span>25 o 30 preguntas con tiempo, o un examen de otro año.</span></a>
+      <a href="#/simulacro"><b>Hacer un simulacro</b><span>25 o 30 preguntas o un examen de otro año, con tiempo o sin él.</span></a>
       <a href="#/test/1"><b>Practicar por tema</b><span>Contesta y ve la corrección al momento.</span></a>
       <a href="#/chuletario/1"><b>Repasar el chuletario</b><span>Resumen, tablas y trampas típicas de cada tema.</span></a>
     </div>
@@ -85,12 +85,14 @@ function simulacros() {
   const aMedias = examen && !examen.entregado;
   app.innerHTML = `
     <h1>Simulacros</h1>
-    ${aMedias ? `<p class="aviso">Tienes a medias «${examen.titulo}». El tiempo sigue corriendo. <a href="#/examen">Continuar</a></p>` : ''}
+    ${aMedias ? `<p class="aviso">Tienes a medias «${examen.titulo}».${examen.fin ? ' El tiempo sigue corriendo.' : ''} <a href="#/examen">Continuar</a></p>` : ''}
+    <label class="con-tiempo"><input type="checkbox" id="con-tiempo" checked>
+      <span><b>Con tiempo</b><br>30 minutos para 25 preguntas y 36 para 30. Desmárcalo para hacerlo sin prisa.</span></label>
     <h2>Simulacro nuevo</h2>
     <p>Mitad de Moodle y mitad de exámenes anteriores e inventadas, de los seis temas. Salen primero las preguntas que menos has visto.</p>
     <p class="botones">
-      <button class="principal" data-nuevo="25">25 preguntas, 30 min</button>
-      <button class="principal" data-nuevo="30">30 preguntas, 36 min</button>
+      <button class="principal" data-nuevo="25">25 preguntas</button>
+      <button class="principal" data-nuevo="30">30 preguntas</button>
     </p>
     <h2>Exámenes de otros años</h2>
     <p>Completos y en su orden original.</p>
@@ -103,7 +105,7 @@ const deExamen = (k) => PREGUNTAS.filter((p) => p.id.startsWith(`${k}-`));
 function empezar(titulo, preguntas) {
   examen = {
     titulo, ids: preguntas.map((p) => p.id), resp: {}, entregado: false,
-    fin: Date.now() + preguntas.length * MIN_POR_PREGUNTA * 60000,
+    fin: document.getElementById('con-tiempo').checked ? Date.now() + preguntas.length * MIN_POR_PREGUNTA * 60000 : null,
   };
   guardar('ec-examen', examen);
   if (location.hash === '#/examen') ruta(); else location.hash = '#/examen';
@@ -111,14 +113,14 @@ function empezar(titulo, preguntas) {
 
 function paginaExamen() {
   if (!examen) { location.replace('#/simulacro'); return; }
-  if (!examen.entregado && Date.now() >= examen.fin) entregar();
+  if (!examen.entregado && examen.fin && Date.now() >= examen.fin) entregar();
   const preguntas = examen.ids.map((id) => porId[id]);
   const { entregado, resp } = examen;
   app.innerHTML = `
     <h1>${examen.titulo}</h1>
     ${entregado ? resultado(preguntas) : ''}
     <div class="hoja ${entregado ? '' : 'fija'}">
-      ${entregado ? '' : `<div class="estado"><span id="reloj" role="timer"></span><span id="contestadas"></span><button class="principal" id="entregar">Entregar</button></div>`}
+      ${entregado ? '' : `<div class="estado">${examen.fin ? '<span id="reloj" role="timer"></span>' : ''}<span id="contestadas"></span><button class="principal" id="entregar">Entregar</button></div>`}
       <div class="casillas">${preguntas.map((p, i) => {
         const clase = entregado ? (resp[p.id] === p.r ? 'bien' : resp[p.id] === undefined ? 'blanco' : 'mal') : '';
         const texto = { bien: 'acertada', mal: 'fallada', blanco: 'en blanco' }[clase];
@@ -129,6 +131,7 @@ function paginaExamen() {
     <p class="botones">${entregado ? '<a class="boton" href="#/simulacro">Hacer otro</a>' : '<button class="principal" id="entregar-fin">Entregar</button>'}</p>`;
   if (entregado) return;
   pintarEstado();
+  if (!examen.fin) return;
   pintarReloj();
   reloj = setInterval(pintarReloj, 1000);
 }
