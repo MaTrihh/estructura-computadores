@@ -289,13 +289,13 @@ P('n6-1', 6, 'En un encadenamiento o daisy-chain, la prioridad de cada dispositi
   'La señal de reconocimiento va pasando de uno a otro: el primero que la había pedido se la queda.');
 P('n6-2', 6, 'La gestión de prioridades por encadenamiento (daisy-chain) es una técnica de gestión:',
   ['Distribuida', 'Centralizada', 'Híbrida', NINGUNA], 'A',
-  'En el temario aparece como gestión distribuida, junto con la lógica distribuida: no hay un árbitro único que decida.', { g: 'distribuida' });
+  'En el temario aparece como gestión distribuida, junto con la lógica distribuida: el maestro decide cuándo se concede, pero quién se lo queda lo determinan los propios peticionarios por su posición en la cadena.', { g: 'distribuida' });
 P('n6-3', 6, 'En la E/S programada con encuesta (polling):',
   ['El dispositivo avisa a la CPU con una interrupción', 'Los datos se transfieren sin pasar por la CPU', 'La CPU consulta periódicamente el estado del dispositivo', NINGUNA], 'C',
   'Es sencilla, pero la CPU pierde tiempo preguntando.');
-P('n6-4', 6, 'Un DMAC que trabaja por robo de ciclo:',
+P('n6-4', 6, 'Un DMAC programado en modo byte:',
   ['Retiene los buses hasta transferir el bloque completo', 'Toma los buses para una transferencia y los devuelve a la CPU', 'No necesita utilizar los buses', 'Necesita que la CPU ejecute una instrucción por cada dato'], 'B',
-  'La opción A es el modo ráfaga. El modo demanda mantiene el bus mientras el módulo de E/S tenga datos.');
+  'La opción A es el modo continuo (BLOCK). El modo demanda (BURST) mantiene el bus mientras el módulo de E/S tenga datos.');
 P('n6-5', 6, 'Para programar un DMAC, la CPU NO necesita indicarle:',
   ['La dirección inicial de memoria', 'El número de informaciones a transferir', 'El sentido de la transferencia', 'La dirección de la siguiente instrucción del programa'], 'D',
   'Eso es cosa del PC de la CPU. Al DMAC se le da: periférico, dirección de memoria, cantidad y sentido.');
@@ -309,8 +309,8 @@ P('n6-8', 6, 'La diferencia entre las instrucciones RET e IRET es que:',
   ['RET recupera el PC y el registro de estado; IRET, sólo el PC', 'IRET recupera el PC y el registro de estado; RET, sólo el PC', 'IRET no es una ruptura de secuencia', 'No existe diferencia'], 'B',
   'Van emparejadas con lo que se guardó: CALL guarda el PC; la interrupción, PC y SR.');
 P('n6-9', 6, 'Una interrupción no enmascarable:',
-  ['Se atiende aunque las interrupciones estén inhibidas', 'Se atiende únicamente si las interrupciones están habilitadas', 'Es siempre una interrupción software', NINGUNA], 'A',
-  'Se reserva para situaciones graves: fallo de alimentación, error de memoria…');
+  ['No se puede inhibir con el registro de máscara ni con el registro de nivel', 'Es siempre la menos prioritaria', 'Es siempre una interrupción software', NINGUNA], 'A',
+  'Se reserva para situaciones graves, como un fallo de alimentación. Ojo: en el esquema del temario sí le afecta el biestable general de inhibición (BGII).');
 P('n6-10', 6, 'Un controlador de interrupciones:',
   ['Ejecuta las rutinas de tratamiento de interrupción', 'Realiza transferencias entre memoria y periféricos', 'Determina qué petición de interrupción es la más prioritaria y la presenta a la CPU', NINGUNA], 'C',
   'Gestiona, pero no atiende: la rutina siempre la ejecuta la CPU.');
@@ -335,3 +335,27 @@ P('n6-16', 6, 'Las unidades de E/S son necesarias porque:',
 P('n6-17', 6, 'Una gestión de prioridad híbrida:',
   ['No emplea ningún árbitro', 'Sólo puede gestionar dos dispositivos', 'Combina la gestión centralizada con la distribuida', NINGUNA], 'C',
   'Por ejemplo, un árbitro decide entre varios grupos y dentro de cada grupo se usa una daisy-chain.');
+P('n6-18', 6, 'En una transferencia elemental asíncrona con interbloqueo (handshaking):',
+  ['La CPU marca el ritmo y no sabe si el periférico ha respondido', 'Cada señal espera a la respuesta de la otra parte, así que es correcta sean cuales sean los tiempos', 'No hace falta ninguna señal de aceptación', NINGUNA], 'B',
+  'La A describe la transferencia síncrona. El inconveniente de esperar siempre es que, si el periférico no contesta, la operación se queda bloqueada.');
+P('n6-19', 6, 'Con 6 bits para direccionar puertas de E/S, el mapa de E/S tiene:',
+  ['6 puertas', '12 puertas', '32 puertas', '64 puertas'], 'D',
+  'p bits direccionan 2^p puertas: 2⁶ = 64.');
+P('n6-20', 6, 'En un sistema con memoria multipuerta, el DMAC y la CPU:',
+  ['Pueden acceder a la vez a memoria si no usan el mismo bloque', 'Nunca pueden acceder a la vez a memoria', 'Comparten obligatoriamente la única puerta de la memoria', NINGUNA], 'A',
+  'Es la alternativa cara. Compartir una única puerta es el robo de ciclo.');
+P('n6-21', 6, 'Un canal de E/S conoce la operación que tiene que realizar porque:',
+  ['La CPU ejecuta por él cada transferencia', 'Está cableada en el periférico', 'Lee de memoria principal un bloque con los datos de la operación', NINGUNA], 'C',
+  'La CPU deja en memoria las especificaciones (dirección, número de bytes, tipo de operación…) y el canal las lee a partir de una posición fija.');
+P('n6-22', 6, 'El bit de encadenamiento en el bloque de datos de un canal indica que:',
+  ['Ha habido un error de paridad', 'Al terminar hay que seguir con otro bloque de especificaciones', 'El canal está conectado en daisy-chain', 'Hay que avisar a la CPU con una interrupción'], 'B',
+  'Encadenando bloques se forma un programa de canal: varias operaciones seguidas sin que intervenga la CPU.');
+P('n6-23', 6, 'Para atender a la vez a muchos periféricos lentos, el canal adecuado es el:',
+  ['Canal selector', 'Canal multiplexado', 'Canal simple', NINGUNA], 'B',
+  'El multiplexado entrelaza los bytes de varios periféricos lentos. El selector (o simple) se dedica a un periférico rápido cada vez.');
+P('n6-24', 6, 'La técnica de SPOOL consiste en:',
+  ['Conectar varios periféricos a una misma línea de interrupción', 'Dar al DMAC una puerta de memoria propia', 'Salvar el estado del computador en la pila', 'Usar el disco como almacén intermedio para los periféricos lentos'], 'D',
+  'El programa escribe en disco, que es rápido, y la impresora va sacando los trabajos a su ritmo.');
+P('n6-25', 6, 'Un DMAC en modo continuo (BLOCK), si el periférico deja de estar disponible a mitad del bloque:',
+  ['Devuelve los buses a la CPU y los vuelve a pedir después', 'Cancela la transferencia', 'Sigue reteniendo los buses hasta terminar el bloque', NINGUNA], 'C',
+  'Devolverlos es lo que haría en modo demanda (BURST).');

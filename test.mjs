@@ -3,15 +3,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const ficheros = ['data/moodle.js', 'data/wuolah-1.js', 'data/wuolah-2.js', 'data/nuevas.js', 'data/chuletario.js', 'simulacro.js'];
+const ficheros = ['data/moodle.js', 'data/wuolah-1.js', 'data/wuolah-2.js', 'data/nuevas.js', 'data/chuletario.js', 'data/dibujos.js',
+  ...[1, 2, 3, 4, 5, 6].map((n) => `data/teoria-${n}.js`), 'simulacro.js'];
 const codigo = ficheros.map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
-const { PREGUNTAS, EXAMENES, TEMAS, CHULETA, armarSimulacro, corregir } =
-  vm.runInThisContext(`(() => {${codigo}\nreturn { PREGUNTAS, EXAMENES, TEMAS, CHULETA, armarSimulacro, corregir };})()`);
+const { PREGUNTAS, EXAMENES, TEMAS, CHULETA, TEORIA, armarSimulacro, corregir } =
+  vm.runInThisContext(`(() => {${codigo}\nreturn { PREGUNTAS, EXAMENES, TEMAS, CHULETA, TEORIA, armarSimulacro, corregir };})()`);
 
 assert.equal(new Set(PREGUNTAS.map((p) => p.id)).size, PREGUNTAS.length, 'ids repetidos');
 const etiquetas = (html) => {
   const pila = [];
-  for (const [, cierre, nombre] of html.matchAll(/<(\/?)([a-z]+\d?)[^>]*>/g)) {
+  for (const [todo, cierre, nombre] of html.matchAll(/<(\/?)([a-z]+\d?)[^>]*>/gi)) {
+    if (todo.endsWith('/>')) continue;
     if (cierre) assert.equal(pila.pop(), nombre, `etiqueta mal cerrada: ${html.slice(0, 80)}`);
     else pila.push(nombre);
   }
@@ -28,7 +30,15 @@ for (const p of PREGUNTAS) {
 for (const k of Object.keys(EXAMENES)) {
   assert.equal(PREGUNTAS.filter((p) => p.id.startsWith(`${k}-`)).length, k === 'w25' ? 25 : 30, k);
 }
-for (const t of Object.keys(TEMAS)) etiquetas(CHULETA[t]);
+for (const t of Object.keys(TEMAS)) {
+  etiquetas(CHULETA[t]);
+  assert.ok(TEORIA[t].length, `tema ${t} sin teoría`);
+  for (const a of TEORIA[t]) {
+    etiquetas(a.h);
+    assert.doesNotMatch(a.h, /undefined|NaN|\[object/, a.t);
+    a.q.forEach((id) => assert.ok(PREGUNTAS.some((p) => p.id === id), `${a.t}: no existe ${id}`));
+  }
+}
 
 for (const n of [25, 30]) {
   const vistas = {};

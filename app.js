@@ -61,6 +61,7 @@ function inicio() {
     <h1>Prepara el test de Estructura de Computadores</h1>
     <p class="entrada">${PREGUNTAS.length} preguntas contestadas y explicadas de los seis temas.</p>
     <div class="accesos">
+      <a href="#/teoria/1"><b>Aprender la teoría</b><span>Empieza aquí si partes de cero: cada tema explicado paso a paso, con dibujos y ejemplos.</span></a>
       <a href="#/simulacro"><b>Hacer un simulacro</b><span>25 o 30 preguntas con tiempo, o un examen de otro año.</span></a>
       <a href="#/test/1"><b>Practicar por tema</b><span>Contesta y ve la corrección al momento.</span></a>
       <a href="#/chuletario/1"><b>Repasar el chuletario</b><span>Resumen, tablas y trampas típicas de cada tema.</span></a>
@@ -179,7 +180,7 @@ function test(t) {
   app.innerHTML = `
     <h1>Test del tema ${t}</h1>
     ${pestanasTema('test', t)}
-    <p class="entrada">${TEMAS[t]}. <a href="#/chuletario/${t}">Ver el chuletario</a></p>
+    <p class="entrada">${TEMAS[t]}. <a href="#/teoria/${t}">Teoría</a> · <a href="#/chuletario/${t}">Chuletario</a></p>
     <div class="filtros" role="group" aria-label="Origen de las preguntas">${Object.entries(nombres).map(([k, nombre]) =>
       `<button data-filtro="${k}" aria-pressed="${k === filtro}">${nombre} (${k === 'todas' ? delTema.length : delTema.filter((p) => p.id[0] === k).length})</button>`).join('')}</div>
     <p class="marcador" id="marcador" role="status">Elige una opción y verás la corrección.</p>
@@ -189,8 +190,26 @@ function test(t) {
 function chuletario(t) {
   app.innerHTML = `<h1>Chuletario del tema ${t}</h1>
     ${pestanasTema('chuletario', t)}
-    <p class="entrada">${TEMAS[t]}. <a href="#/test/${t}">Practicar este tema</a></p>
+    <p class="entrada">${TEMAS[t]}. <a href="#/teoria/${t}">Teoría explicada</a> · <a href="#/test/${t}">Practicar este tema</a></p>
     <article class="chuleta">${CHULETA[t]}</article>`;
+}
+
+function teoria(t, ap) {
+  const apartados = TEORIA[t];
+  const { t: titulo, h, q } = apartados[ap - 1];
+  const enlace = (n) => `#/teoria/${t}/${n}`;
+  app.innerHTML = `<h1>${titulo}</h1>
+    ${pestanasTema('teoria', t)}
+    <p class="entrada">${TEMAS[t]}. <a href="#/chuletario/${t}">Chuletario</a> · <a href="#/test/${t}">Test</a></p>
+    <details class="indice" ${ap === 1 ? 'open' : ''}><summary>Apartado ${ap} de ${apartados.length} · ver índice</summary>
+      <ol>${apartados.map((a, i) => `<li><a href="${enlace(i + 1)}" ${i + 1 === ap ? 'aria-current="page"' : ''}>${a.t}</a></li>`).join('')}</ol></details>
+    <article class="teoria">${h}</article>
+    ${q.length ? `<h2>Comprueba que lo has entendido</h2>${q.map((id, i) => tarjeta(porId[id], i + 1)).join('')}` : ''}
+    <nav class="sigue" aria-label="Apartados">
+      ${ap > 1 ? `<a class="boton" href="${enlace(ap - 1)}"><span>Anterior</span>${apartados[ap - 2].t}</a>` : ''}
+      ${ap < apartados.length ? `<a class="boton principal" href="${enlace(ap + 1)}"><span>Siguiente</span>${apartados[ap].t}</a>`
+        : `<a class="boton principal" href="#/test/${t}"><span>Fin del tema ${t}</span>Hacer su test</a>${TEMAS[+t + 1] ? `<a class="boton" href="#/teoria/${+t + 1}"><span>Tema ${+t + 1}</span>${TEMAS[+t + 1]}</a>` : ''}`}
+    </nav>`;
 }
 
 /* ---------- Eventos ---------- */
@@ -207,9 +226,11 @@ app.addEventListener('change', (ev) => {
   const vieja = document.getElementById(`p-${p.id}`);
   vieja.outerHTML = tarjeta(p, vieja.querySelector('.num').textContent, elegida, true);
   document.getElementById(`p-${p.id}`).focus({ preventScroll: true });
+  const marcador = document.getElementById('marcador'); // la teoría no lleva
+  if (!marcador) return;
   const hechas = app.querySelectorAll('.explicacion').length;
   const bien = hechas - app.querySelectorAll('.opcion.mal').length;
-  document.getElementById('marcador').textContent = `Llevas ${bien} de ${hechas} bien.`;
+  marcador.textContent = `Llevas ${bien} de ${hechas} bien.`;
 });
 
 app.addEventListener('click', (ev) => {
@@ -231,10 +252,11 @@ app.addEventListener('click', (ev) => {
 /* ---------- Rutas ---------- */
 function ruta() {
   clearInterval(reloj);
-  const [, pagina = '', t] = location.hash.split('/');
+  const [, pagina = '', t, ap = '1'] = location.hash.split('/');
   if (pagina === 'simulacro') simulacros();
   else if (pagina === 'examen') paginaExamen();
   else if (pagina === 'test' && TEMAS[t]) test(t);
+  else if (pagina === 'teoria' && TEORIA[t]?.[ap - 1]) teoria(t, +ap);
   else if (pagina === 'chuletario' && TEMAS[t]) chuletario(t);
   else inicio();
   document.querySelectorAll('header nav a').forEach((a) => {

@@ -85,7 +85,7 @@ P('w14-25', 5, 'El modo de direccionamiento indirecto absoluto a memoria:',
   'Con operando: leer el puntero y leer el dato (dos o más). En un salto: solo leer el puntero (uno).', { g: 'indirecto' });
 P('w14-26', 6, 'Una operación de DMA:',
   ['No se puede hacer si la CPU está ejecutando la rutina de atención de una interrupción', 'Siempre tiene que hacerse por robo de ciclo', 'Se puede hacer en cualquier sistema con cualquier CPU', NINGUNA], 'D',
-  'Se puede hacer durante una rutina de interrupción, hay más modos (ráfaga, demanda…) y la CPU tiene que poder ceder los buses (BUSRQ/BUSACK).');
+  'Se puede hacer durante una rutina de interrupción; además del robo de ciclo existe la memoria multipuerta; y la CPU tiene que poder ceder los buses (BUSRQ/BUSACK).');
 P('w14-27', 6, 'Las interrupciones software del microprocesador 8086 son:',
   ['Rupturas de secuencia condicionales', 'Rupturas de secuencia programadas', 'Rupturas de secuencia no programadas', 'Bifurcaciones sin retorno'], 'B',
   'Las provoca la instrucción INT, que está escrita en el programa. Por eso son rupturas programadas, aunque se llamen interrupciones.', { g: 'swint' });

@@ -183,7 +183,8 @@ P('w18-29', 6, 'Un Controlador de Acceso Directo a Memoria (DMAC):',
   'La CPU escribe en sus registros antes de cada transferencia. No ejecuta instrucciones: no es un procesador.', { g: 'dmac' });
 P('w18-30', 6, 'Un Controlador de Acceso Directo a Memoria:',
   ['No necesita provocar interrupciones', 'Unos necesitan provocar interrupciones y otros no', 'Necesita provocar interrupciones', NINGUNA], 'C',
-  'Es la forma de avisar a la CPU de que la transferencia ha terminado.');
+  'Es la forma de avisar a la CPU de que la transferencia ha terminado.',
+  { duda: 'El tema dice que al acabar el bloque el DMAC avisa a la CPU con una interrupción (C). El esquema del curso 2026-27 matiza que activa INT «o no», según lo que diga el bloque de control, y eso apuntaría a la B. Pregúntalo en clase si puedes.' });
 
 /* ---------- FEBRERO 2019 ---------- */
 P('w19f-1', 1, 'En un Computador Von Neumann, las instrucciones y los datos se almacenan en la Memoria Principal, según:',
@@ -444,10 +445,10 @@ P('w25-22', 6, 'En relación con las operaciones de Entrada/Salida:',
   'Operación de E/S ⊃ transferencias de bloque ⊃ transferencias elementales (un dato cada una).');
 P('w25-23', 6, 'Un DMAC (Controlador de Acceso Directo a Memoria) programado para que opere en Modo Demanda:',
   ['No devuelve el bus a la CPU hasta no haber realizado la operación de E/S completa', 'Raramente se utiliza este modo de operación', 'Puede hacer o no varias operaciones de bus seguidas dependiendo de la disponibilidad del módulo de E/S', NINGUNA], 'C',
-  'Mantiene el bus mientras el módulo de E/S tenga datos listos; si no, lo suelta. No soltarlo hasta acabar es el modo ráfaga (o bloque).');
+  'Mantiene el bus mientras el módulo de E/S tenga datos listos; si no, lo suelta. En el temario este modo se llama también BURST. No soltarlo hasta acabar el bloque es el modo continuo (BLOCK).');
 P('w25-24', 6, 'En caso de haberse inhibido las interrupciones (por ejemplo, con una instrucción CLI en el 8086), ¿la CPU atenderá una petición de interrupción?:',
   ['Sí, se atiende inmediatamente', 'Nunca se atenderá', 'Sí, si se termina de ejecutar la instrucción en curso', NINGUNA], 'D',
-  'No se atiende mientras estén inhibidas, pero sí cuando se vuelvan a habilitar (STI). Además, las no enmascarables se atienden igualmente.');
+  'No se atiende mientras estén inhibidas, pero sí cuando se vuelvan a habilitar (STI). En el 8086, además, CLI no afecta a la interrupción no enmascarable (NMI).');
 P('w25-25', 6, 'Un dispositivo de E/S del tipo Controlador de Interrupciones:',
   ['Atiende exclusivamente las interrupciones de los dispositivos periféricos conectados a él', 'Transfiere datos entre la memoria y los periféricos', 'Gestiona y atiende las peticiones de interrupción', NINGUNA], 'D',
   'Las <b>gestiona</b> (prioridades, máscara, vector), pero quien las <b>atiende</b> es la CPU ejecutando la rutina.');

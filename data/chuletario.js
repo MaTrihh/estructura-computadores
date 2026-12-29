@@ -344,14 +344,20 @@ const CHULETA = {
 </ul></div>`,
 
 6: `
-<p class="aviso">En la carpeta no estaba el temario del Tema 6. Este resumen sigue el índice de la guía docente y sale de lo que preguntan los tests, de lo que adelantan los temas 1, 3 y 5 y de conocimiento general. Compáralo con tus apuntes.</p>
-<h3>Unidades de E/S</h3>
+<h3>Unidades de E/S y niveles</h3>
 <ul>
-<li>Intermediarias entre los periféricos y la CPU y la memoria: adaptan velocidad, formato y señales.</li>
-<li>Una <b>puerta de E/S</b> tiene registros de datos, de estado y de control, con direcciones en el mapa de memoria o en el de E/S.</li>
-<li><b>Operación de E/S</b> ⊃ una o varias <b>transferencias de bloque</b> ⊃ varias <b>transferencias elementales</b> (un dato cada una).</li>
+<li>Las unidades de E/S <b>conectan y adaptan</b> los periféricos: más lentos que la CPU, a veces de un byte de ancho, de lectura, de escritura o de ambas.</li>
+<li><b>Operación de E/S</b> (software; uno o varios bloques, errores, conversión de código) ⊃ <b>transferencia de bloque</b> (software o DMA) ⊃ <b>transferencia elemental</b> (hardware; un dato, un ciclo de bus).</li>
+<li>p bits de dirección → 2<sup>p</sup> puertas de E/S. Selección <b>centralizada</b> (decodificadores comunes) o <b>independiente</b> (cada puerta reconoce la suya).</li>
+<li>Conexión de datos: <b>bus común</b> (triestado a la entrada, registro a la salida; ampliable) o <b>multiplexor/demultiplexor</b> (difícil de ampliar).</li>
 </ul>
-<h3>Formas de organizar la E/S</h3>
+<div class="tabla"><table>
+<tr><th>Transferencia elemental</th><th>Quién marca el ritmo</th><th>Pega</th></tr>
+<tr><td>Síncrona</td><td>La CPU</td><td>No sabe si ha salido bien</td></tr>
+<tr><td>Asíncrona sin interbloqueo</td><td>El periférico contesta (ACP)</td><td>Parte de los tiempos son fijos</td></tr>
+<tr><td>Asíncrona con interbloqueo (<b>handshaking</b>)</td><td>Cada señal espera a la otra</td><td>Si no contesta, se bloquea</td></tr>
+</table></div>
+<h3>Quién mueve los datos</h3>
 <div class="tabla"><table>
 <tr><th>Técnica</th><th>Quién mueve los datos</th><th>Cuándo interviene la CPU</th></tr>
 <tr><td>Programada (encuesta)</td><td>CPU</td><td>Continuamente, preguntando</td></tr>
@@ -359,50 +365,61 @@ const CHULETA = {
 <tr><td>DMA</td><td><b>DMAC</b></td><td>Al principio (programarlo) y al final de cada bloque</td></tr>
 <tr><td>Procesador o canal de E/S</td><td>Procesador de E/S</td><td>Lanza el programa de canal; puede encadenar bloques</td></tr>
 </table></div>
-<h3>DMAC, coprocesador y procesador de E/S</h3>
+<h3>DMA</h3>
+<ul>
+<li>Bloque de control: dirección de memoria, dirección del periférico, tipo de operación y número de datos. <b>Hay que programarlo siempre.</b></li>
+<li>Por cada dato: dirección + 1 y contador − 1. Al acabar <b>provoca una interrupción</b> (el esquema 2026-27 añade «o no», según el bloque de control).</li>
+<li>Sin la CPU solo hace <b>un bloque</b>.</li>
+<li>BUSREQ → la CPU cede los buses (alta impedancia) y activa BUSACK → el DMAC transfiere → los devuelve.</li>
+<li><b>Memoria multipuerta</b>: el DMAC tiene su puerta; accesos simultáneos salvo al mismo bloque; cara. <b>Robo de ciclo</b>: una sola puerta compartida; económica, pero la duración de las instrucciones varía.</li>
+</ul>
+<div class="tabla"><table>
+<tr><th>Modo del DMAC</th><th>Cuándo devuelve los buses</th></tr>
+<tr><td>Byte</td><td>Después de cada dato</td></tr>
+<tr><td>Demanda (<b>BURST</b>)</td><td>Cuando el periférico deja de estar disponible</td></tr>
+<tr><td>Continuo (<b>BLOCK</b>)</td><td>Al terminar el bloque, esté o no disponible el periférico</td></tr>
+</table></div>
+<h3>DMAC, coprocesador y canal de E/S</h3>
 <div class="tabla"><table>
 <tr><th></th><th>DMAC</th><th>Coprocesador</th><th>Procesador / canal de E/S</th></tr>
 <tr><th>¿Es un procesador?</th><td>No</td><td>Sí</td><td>Sí</td></tr>
 <tr><th>¿PC propio?</th><td>No tiene</td><td><b>No</b>, usa el de la CPU</td><td><b>Sí</b></td></tr>
 <tr><th>¿Instrucciones propias?</th><td>No, se programan sus registros</td><td>Sí</td><td>Sí, de canal</td></tr>
-<tr><th>¿Acceso directo a memoria?</th><td>Sí</td><td>—</td><td>Sí</td></tr>
+<tr><th>¿Cómo recibe el encargo?</th><td>Por sus puertas de E/S</td><td>Del flujo de instrucciones</td><td>Lo lee de <b>memoria</b></td></tr>
 </table></div>
-<h3>DMA</h3>
 <ul>
-<li>La CPU le indica periférico, dirección de memoria, número de datos y sentido. <b>Hay que programarlo siempre.</b></li>
-<li>Por cada dato: dirección + 1 y contador − 1. Al acabar <b>provoca una interrupción</b>.</li>
-<li>Sin la CPU solo hace <b>un bloque</b>.</li>
-<li>Pide los buses (BUSRQ), la CPU los cede (BUSACK) y pasa a manejarlos él.</li>
-<li><b>Modos</b>: robo de ciclo (un dato y devuelve el bus), ráfaga o bloque (no lo suelta hasta acabar), demanda (lo mantiene mientras el módulo de E/S tenga datos).</li>
+<li>El bit de <b>encadenamiento</b> enlaza varios bloques de especificaciones: eso es un <b>programa de canal</b>.</li>
+<li><b>Selector</b> o simple: un periférico rápido cada vez. <b>Multiplexado</b>: muchos lentos a la vez, entrelazando bytes. <b>Multiplexado por bloques</b>: rápidos, por ráfagas. <b>Flotante</b>: no está atado a unos periféricos concretos.</li>
 </ul>
 <h3>Interrupciones</h3>
 <ol>
 <li>Llega la petición y la CPU termina la instrucción en curso.</li>
-<li>Si no están inhibidas, la acepta y guarda PC y SR.</li>
+<li>Si no están inhibidas, la acepta, inhibe las demás y guarda PC y SR.</li>
 <li>Obtiene la dirección de la rutina (con el vector) y la ejecuta.</li>
 <li>IRET recupera PC y SR y sigue el programa.</li>
 </ol>
 <ul>
-<li><b>Vectorizada</b>: el dispositivo suministra <b>información relativa</b> a la dirección de la rutina (el vector). La rutina la ejecuta la <b>CPU</b>.</li>
-<li><b>No vectorizada</b>: se salta a una dirección fija y se averigua por programa quién ha sido.</li>
-<li><b>Enmascarable</b>: se puede inhibir (CLI en el 8086, STI para habilitar). La <b>no enmascarable</b> se atiende siempre.</li>
+<li><b>Línea única</b>: dirección fija y encuesta por programa. <b>Con línea de aceptación</b>: la INTA pasa en cadena, pero la rutina sigue siendo única. <b>Vectorizada</b>: el dispositivo suministra <b>información relativa</b> a la dirección de la rutina y no hace falta encuesta. La rutina la ejecuta siempre la <b>CPU</b>.</li>
+<li>Se inhiben con el biestable general (<b>BGII</b>), el registro de <b>máscara</b> o el de <b>nivel</b>. La <b>no enmascarable</b> se salta la máscara y el nivel.</li>
 <li><b>Interrupciones software</b> (INT n en el 8086): son rupturas <b>programadas</b>.</li>
-<li>8086: tabla de vectores al principio de la memoria, 4 bytes por vector → dirección = n × 4.</li>
-<li>Un vector de 16 bits por un bus de datos de 8 necesita 2 ciclos.</li>
+<li>8086: 4 bytes por vector → dirección = n × 4. CLI inhibe, STI habilita. Un vector de 16 bits por un bus de datos de 8 necesita 2 ciclos.</li>
 </ul>
 <h3>Prioridades</h3>
 <div class="tabla"><table>
 <tr><th>Gestión</th><th>Quién decide</th><th>Ejemplo</th></tr>
 <tr><td>Distribuida</td><td>Los propios peticionarios, entre ellos</td><td>Daisy-chain (manda la posición), lógica distribuida</td></tr>
-<tr><td>Centralizada</td><td>Un dispositivo único</td><td>Controlador de interrupciones</td></tr>
-<tr><td>Híbrida</td><td>Mezcla de las dos</td><td>Árbitro entre grupos y cadena dentro de cada grupo</td></tr>
+<tr><td>Centralizada</td><td>Un gestor único</td><td>Controlador de interrupciones</td></tr>
+<tr><td>Híbrida</td><td>Mezcla de las dos</td><td>Niveles en un gestor y cadena dentro de cada nivel</td></tr>
 </table></div>
-<p>El <b>controlador de interrupciones</b> gestiona las peticiones, pero <b>no las atiende</b>: eso lo hace la CPU. También puede gestionar las prioridades la propia CPU.</p>
+<p>El <b>controlador de interrupciones</b> gestiona las peticiones, pero <b>no las atiende</b>: eso lo hace la CPU.</p>
+<h3>Sistema operativo</h3>
+<p>Los programas piden la E/S con <b>llamadas al sistema</b>. El <b>driver</b> es el programa que maneja un periférico concreto. <b>SPOOL</b>: el disco hace de almacén intermedio para los periféricos lentos, como la impresora.</p>
 <div class="trampas"><h3>Trampas típicas</h3><ul>
 <li>«El DMAC realiza varios bloques / la operación completa» → falso: <b>un bloque</b>.</li>
 <li>«El DMAC es un procesador de E/S» → falso. «Un canal de E/S es un procesador» → cierto.</li>
 <li>«Una interrupción vectorizada se atiende siempre» → falso, se puede inhibir.</li>
 <li>Con las interrupciones inhibidas: ni «inmediatamente» ni «nunca».</li>
+<li>BURST es el modo <b>demanda</b>; el que no suelta el bus hasta acabar es <b>BLOCK</b>.</li>
 <li>La operación de DMA puede hacerse aunque la CPU esté en una rutina de interrupción.</li>
 </ul></div>`,
 };
