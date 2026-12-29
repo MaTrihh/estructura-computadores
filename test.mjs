@@ -20,7 +20,7 @@ const etiquetas = (html) => {
   assert.deepEqual(pila, [], `etiqueta sin cerrar: ${html.slice(0, 80)}`);
 };
 // En estas, la letra suelta es una variable, un biestable o la preposición «A».
-const sinSerOpcion = new Set(['m1-1', 'm4-1', 'w14-3', 'w14-14', 'w14-19', 'w16-3', 'w16-19', 'w17-3', 'w18-11', 'w19f-2', 'w19f-19',
+const sinSerOpcion = new Set(['m1-1', 'm4-1', 'w14-3', 'w14-14', 'w16-3', 'w16-19', 'w17-3', 'w18-11', 'w19f-2', 'w19f-19',
   'w19s-2', 'w25-3', 'n1-5', 'n1-13', 'n3-20', 'n5-11']);
 for (const p of PREGUNTAS) {
   assert.match(p.id, /^(m[1-6]|n[1-6]|w\d\d[fs]?)-\d+$/);
@@ -33,6 +33,21 @@ for (const p of PREGUNTAS) {
   p.o.forEach((o) => assert.doesNotMatch(o, /anteriores|\b[a-d]\)/, `${p.id}: opción que depende del orden`));
   if (!sinSerOpcion.has(p.id)) [p.e, p.duda, p.nota].filter(Boolean).forEach((s) =>
     assert.doesNotMatch(s, /(?<![{\p{L}\d])[A-D](?![}\p{L}\d])/u, `${p.id}: letra de opción sin llaves`));
+}
+// La interfaz, con un navegador de mentira: la tarjeta corregida marca la opción buena y nombra las letras que se ven.
+const nada = { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => nada };
+const interfaz = readFileSync(new URL('app.js', import.meta.url), 'utf8');
+const tarjeta = vm.runInThisContext(`((document, location, localStorage, addEventListener, scrollTo) => {${codigo}\n${interfaz}\nreturn tarjeta;})`)(
+  nada, { hash: '' }, { getItem: () => null, setItem() {} }, () => {}, () => {});
+for (const p of PREGUNTAS) {
+  const html = tarjeta(p, 1, undefined, true);
+  const vistas = [...html.matchAll(/class="opcion (\w*)"[^]*?aria-hidden="true">(.)<\/span><span>([^]*?)<\/span>\s/g)];
+  assert.deepEqual(vistas.map((v) => v[2]).join(''), 'ABCD', p.id);
+  const letra = (i) => vistas.find((v) => v[3] === p.o[i])[2];
+  assert.deepEqual(vistas.filter((v) => v[1] === 'bien').map((v) => v[3]), [p.o[p.r]], `${p.id}: marca mal la correcta`);
+  assert.ok(html.includes(`Correcta: ${letra(p.r)}.`), `${p.id}: letra de la correcta`);
+  [p.e, p.duda, p.nota].filter(Boolean).forEach((s) =>
+    assert.ok(html.includes(s.replace(/\{(.)\}/g, (_, l) => letra('ABCD'.indexOf(l)))), `${p.id}: letras de la explicación`));
 }
 for (const k of Object.keys(EXAMENES)) {
   assert.equal(PREGUNTAS.filter((p) => p.id.startsWith(`${k}-`)).length, k === 'w25' ? 25 : 30, k);

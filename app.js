@@ -100,7 +100,7 @@ function simulacros() {
       <button class="principal" data-nuevo="30">30 preguntas</button>
     </p>
     <h2>Exámenes de otros años</h2>
-    <p>Completos y en su orden original.</p>
+    <p>Completos y con las preguntas en su orden original. Las respuestas salen mezcladas.</p>
     <ul class="lista-examenes">${Object.entries(EXAMENES).map(([k, nombre]) =>
       `<li><button data-anterior="${k}"><b>${nombre}</b><span>${deExamen(k).length} preguntas</span></button></li>`).join('')}</ul>`;
 }
@@ -110,6 +110,7 @@ const deExamen = (k) => PREGUNTAS.filter((p) => p.id.startsWith(`${k}-`));
 function empezar(titulo, preguntas) {
   examen = {
     titulo, ids: preguntas.map((p) => p.id), resp: {}, entregado: false,
+    orden: Object.fromEntries(preguntas.map((p) => [p.id, barajar([0, 1, 2, 3])])),
     fin: document.getElementById('con-tiempo').checked ? Date.now() + preguntas.length * MIN_POR_PREGUNTA * 60000 : null,
   };
   guardar('ec-examen', examen);
@@ -135,7 +136,6 @@ function paginaExamen() {
     </div>
     ${preguntas.map((p, i) => tarjeta(p, i + 1, resp[p.id], entregado)).join('')}
     <p class="botones">${entregado ? '<a class="boton" href="#/simulacro">Hacer otro</a>' : '<button class="principal" id="entregar-fin">Entregar</button>'}</p>`;
-  guardar('ec-examen', examen); // con el orden de las opciones, para que no cambie al volver
   if (entregado) return;
   pintarEstado();
   if (!examen.fin) return;

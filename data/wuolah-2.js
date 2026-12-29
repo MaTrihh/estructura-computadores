@@ -235,7 +235,7 @@ P('w19f-15', 3, 'Dado un espacio de memoria con organización de 64 Kposiciones 
 P('w19f-16', 4, 'Si un computador no tiene ningún circuito, ni combinacional ni secuencial, que realice una operación de división ¿cómo podrá realizarla?',
   ['Obligatoriamente debe utilizar un coprocesador', 'No podría realizarse nunca en ese procesador', 'Mediante un programa', NINGUNA], 'C',
   'Siempre queda la cuarta forma: un programa con restas y desplazamientos. El coprocesador es opcional, no obligatorio.',
-  { nota: 'Corregida: la plantilla de Wuolah marca la {A}, pero contradice los apuntes (Tema 4, 4.1, forma d: «mediante un programa»).' });
+  { nota: 'Corregida: la plantilla de Wuolah marca la {A} de esta pantalla, pero contradice los apuntes (Tema 4, 4.1, forma d: «mediante un programa»).' });
 P('w19f-17', 4, 'Los biestables de estado aritmético (Z, O, C...) que forman parte del registro de estado:',
   ['Los utiliza como entrada la Unidad de Control exclusivamente', 'Los utiliza como entrada la Unidad Operativa exclusivamente', 'La Unidad Operativa, además de definir sus valores, también utiliza alguno/s de ellos como entrada', 'Define sus valores la Unidad de Control siempre'], 'C',
   'La UO usa el acarreo como entrada, por ejemplo en la suma con acarreo (múltiple precisión). La UC también los lee, para los saltos.', { g: 'biestables' });
@@ -409,7 +409,7 @@ P('w25-11', 3, 'El mecanismo de Memoria Virtual, implica:',
 P('w25-12', 3, 'Sean dos sistemas computadores con memoria caché, en el primero, de las 1000 solicitudes de acceso a memoria todas se han hecho a M. Principal y a M. Caché, en el segundo, sólo 300 se hicieron a MP y los 700 restantes accesos quedaron en M. Caché:',
   ['En el primero su M. Caché no funciona', 'En el segundo su M. Caché tiene conexión serie', 'El primer caso tiene conexión serie', 'El primer caso no es posible'], 'B',
   'Si las 1000 van a los dos sitios, es paralela. Si a memoria principal solo llegan los fallos, es serie.',
-  { nota: 'En Wuolah la opción {B} está mal copiada («no funciona»). El texto es el del examen oficial.' });
+  { nota: 'En Wuolah la opción {B} de esta pantalla está mal copiada («no funciona»). El texto es el del examen oficial.' });
 P('w25-13', 3, 'La organización de Memoria Entrelazada de orden inferior, implica:',
   ['Asociar posiciones de memoria consecutivas del Mapa al mismo módulo de memoria', 'Asociar posiciones de memoria no consecutivas al mismo módulo de memoria', 'Utilizar un único módulo de memoria para implementar toda la memoria del sistema computador', NINGUNA], 'B',
   'Los bits de <b>menos</b> peso eligen el banco, así que las direcciones consecutivas caen en bancos distintos y se pueden solapar los accesos.');
@@ -439,7 +439,7 @@ P('w25-20', 5, 'Si durante el proceso de puesta en marcha de un sistema, el regi
 P('w25-21', 4, 'Sea la representación binaria 0,010111 sobre la que se aplican las tres técnicas de redondeo para n = 4 bits:',
   ['0,0101 sería el resultado aplicando redondeo p.d.', 'El resultado es diferente según la técnica aplicada', '0,0110 sería el resultado aplicando truncamiento', 'Con la técnica de truncamiento el error es de 0,0001'], 'B',
   'Truncar: 0,0101. Redondear (sobra 11): 0,0110. Truncar y bit a 1: 0,0101. El error del truncamiento es 0,000011.',
-  { nota: 'En Wuolah la opción {C} aparece como 0,0101, con lo que también sería cierta. El texto es el del examen oficial.' });
+  { nota: 'En Wuolah la opción {C} de esta pantalla aparece como 0,0101, con lo que también sería cierta. El texto es el del examen oficial.' });
 P('w25-22', 6, 'En relación con las operaciones de Entrada/Salida:',
   ['Una transferencia de bloque implica un único byte', 'Una operación de E/S implica una o varias transferencias de bloque', 'Una transferencia elemental implica varios bytes', 'Una operación de E/S implica una única transferencia elemental'], 'B',
   'Operación de E/S ⊃ transferencias de bloque ⊃ transferencias elementales (un dato cada una).');

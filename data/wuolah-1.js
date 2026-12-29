@@ -23,7 +23,7 @@ P('w14-5', 1, 'En un computador de tres direcciones, ¿en qué dirección de mem
 P('w14-6', 2, 'Sea la cadena binaria 0,10…0, está normalizada:',
   ['En bases 2, 4, 8 y 16', 'Sólo en base 2', 'Sólo en base 4', NINGUNA], 'A',
   'El primer bit es 1, así que el primer dígito no es cero en ninguna base potencia de 2.',
-  { nota: 'En Wuolah la opción {A} está cortada («En bases»). La hemos completado.' });
+  { nota: 'En Wuolah está cortada la opción {A} de esta pantalla («En bases»). La hemos completado.' });
 P('w14-7', 2, 'Indica en cuál de los siguientes sistemas de representación el rango puede ser exclusivamente de valores negativos:',
   ['Signo-magnitud', 'Exceso', 'Complemento a 1', 'No es posible tener valores negativos exclusivamente'], 'B',
   'Eligiendo un exceso Z mayor que 2<sup>n</sup>−1, todas las combinaciones dan un valor negativo.');
@@ -62,8 +62,8 @@ P('w14-18', 4, 'Dada la representación binaria 0,1110101, si queremos represent
   'Truncar: 0,1110; último bit a 1: 0,1111. Error: 0,1111000 − 0,1110101 = 0,0000011, por exceso porque el resultado es mayor.');
 P('w14-19', 4, 'La operación de cambio de signo en un sistema de C1 y n bits se realiza:',
   ['Complementando cada uno de los bits y sumando 1', 'Restando de 2<sup>n</sup>−1 la combinación de bits dada', 'Restando de 2<sup>n−1</sup>', 'Complementando el bit de signo'], 'B',
-  'El C1 es (2<sup>n</sup> − 1) − A, que equivale a invertir todos los bits. La opción {A} describe el C2 y la {D}, signo-magnitud.',
-  { nota: 'En Wuolah la opción {B} aparece como «2^(n-1)». Es una errata: la fórmula del C1 es 2<sup>n</sup>−1.' });
+  'El C1 es (2<sup>n</sup> − 1) menos el número, que equivale a invertir todos los bits. La opción {A} describe el C2 y la {D}, signo-magnitud.',
+  { nota: 'En Wuolah la opción {B} de esta pantalla aparece como «2^(n-1)». Es una errata: la fórmula del C1 es 2<sup>n</sup>−1.' });
 P('w14-20', 4, 'Si aplicamos un desplazamiento aritmético a izquierda de una posición a la combinación 101000 representada en signo-magnitud, se obtiene:',
   ['010001', '110000', '010000', '110001'], 'B',
   'El signo (1) no se toca. La magnitud 01000 pasa a 10000: de −8 a −16.');
@@ -191,7 +191,7 @@ P('w15-29', 6, 'Un Controlador de Acceso Directo a Memoria es capaz de realizar,
 P('w15-30', 4, 'En la técnica de redondeo denominada Truncamiento y Bit Menos Significativo a Uno el error cometido es:',
   ['≤ Resolución/2', '&lt; Resolución', '≤ Resolución', '&lt; Resolución/2'], 'C',
   'Si los bits eliminados son todos 0 y el último que queda es 0, forzarlo a 1 produce un error exactamente igual a la resolución. Por eso es ≤.',
-  { duda: 'La plantilla dice {C}, pero los apuntes del Tema 4 escriben −RES &lt; ERROR &lt; RES (sería la {B}). Pregúntaselo al profesor si puedes.' });
+  { duda: 'La plantilla da por buena la {C} de esta pantalla, pero los apuntes del Tema 4 escriben −RES &lt; ERROR &lt; RES (sería la {B}). Pregúntaselo al profesor si puedes.' });
 
 /* ---------- SEPTIEMBRE 2016 ---------- */
 P('w16-1', 1, 'En la arquitectura Von Neumann, atendiendo a los dos tipos de informaciones que se pueden leer de la Memoria Principal (instrucciones y datos):',
@@ -269,7 +269,7 @@ P('w16-24', 5, 'Comparando los direccionamientos directo relativo a registro bas
 P('w16-25', 5, 'El que un repertorio de instrucciones sea “eficaz” implica:',
   ['Que tenga cuantas más instrucciones mejor', 'Que utilice tan sólo cuatro instrucciones como la Máquina de Turing', 'Que sea capaz de realizar cualquier tarea computable', 'Que para la tarea computable que realice dedique el menor tiempo posible'], 'D',
   'La opción {C} es la definición de <b>completo</b>. Eficaz se refiere a la velocidad de cálculo.',
-  { nota: 'Corregida: la plantilla de Wuolah marca la {C}, pero contradice los apuntes (Tema 5, 5.4) y el examen de septiembre de 2019 (nº 25).', g: 'eficaz' });
+  { nota: 'Corregida: la plantilla de Wuolah marca la {C} de esta pantalla, pero contradice los apuntes (Tema 5, 5.4) y el examen de septiembre de 2019 (nº 25).', g: 'eficaz' });
 P('w16-26', 6, 'Un Canal de E/S:',
   ['Es un Controlador de Acceso Directo a Memoria', 'Es un registro perteneciente a un dispositivo de E/S con capacidad de provocar una interrupción', 'No tiene capacidad de acceso directo a memoria', NINGUNA], 'D',
   'Es un procesador de E/S, y sí tiene capacidad de acceso directo a memoria.', { g: 'canal' });
