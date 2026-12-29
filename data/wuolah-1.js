@@ -23,13 +23,13 @@ P('w14-5', 1, 'En un computador de tres direcciones, ¿en qué dirección de mem
 P('w14-6', 2, 'Sea la cadena binaria 0,10…0, está normalizada:',
   ['En bases 2, 4, 8 y 16', 'Sólo en base 2', 'Sólo en base 4', NINGUNA], 'A',
   'El primer bit es 1, así que el primer dígito no es cero en ninguna base potencia de 2.',
-  { nota: 'En Wuolah la opción A está cortada («En bases»). La hemos completado.' });
+  { nota: 'En Wuolah la opción {A} está cortada («En bases»). La hemos completado.' });
 P('w14-7', 2, 'Indica en cuál de los siguientes sistemas de representación el rango puede ser exclusivamente de valores negativos:',
   ['Signo-magnitud', 'Exceso', 'Complemento a 1', 'No es posible tener valores negativos exclusivamente'], 'B',
   'Eligiendo un exceso Z mayor que 2<sup>n</sup>−1, todas las combinaciones dan un valor negativo.');
 P('w14-8', 2, 'Una resolución menor que la unidad se puede obtener:',
   ['Únicamente en un sistema en formato de coma flotante (tanto con mantisa entera como fracción)', 'En un sistema de coma fija', 'En un sistema en formato de coma flotante, únicamente si la mantisa es fracción', NINGUNA], 'B',
-  'En coma fija basta con reservar bits detrás de la coma. A y C fallan por el «únicamente».');
+  'En coma fija basta con reservar bits detrás de la coma. {A} y {C} fallan por el «únicamente».');
 P('w14-9', 2, 'En un sistema con formato de coma flotante, la mantisa está normalizada:',
   ['Siempre que sea fracción', 'Siempre que tenga su primer bit implícito', 'Siempre que sea entera', 'Nunca'], 'B',
   'El bit implícito solo se puede omitir porque la normalización garantiza que siempre vale 1.', { g: 'implicito' });
@@ -62,8 +62,8 @@ P('w14-18', 4, 'Dada la representación binaria 0,1110101, si queremos represent
   'Truncar: 0,1110; último bit a 1: 0,1111. Error: 0,1111000 − 0,1110101 = 0,0000011, por exceso porque el resultado es mayor.');
 P('w14-19', 4, 'La operación de cambio de signo en un sistema de C1 y n bits se realiza:',
   ['Complementando cada uno de los bits y sumando 1', 'Restando de 2<sup>n</sup>−1 la combinación de bits dada', 'Restando de 2<sup>n−1</sup>', 'Complementando el bit de signo'], 'B',
-  'El C1 es (2<sup>n</sup> − 1) − A, que equivale a invertir todos los bits. La opción A describe el C2 y la D, signo-magnitud.',
-  { nota: 'En Wuolah la opción B aparece como «2^(n-1)». Es una errata: la fórmula del C1 es 2<sup>n</sup>−1.' });
+  'El C1 es (2<sup>n</sup> − 1) − A, que equivale a invertir todos los bits. La opción {A} describe el C2 y la {D}, signo-magnitud.',
+  { nota: 'En Wuolah la opción {B} aparece como «2^(n-1)». Es una errata: la fórmula del C1 es 2<sup>n</sup>−1.' });
 P('w14-20', 4, 'Si aplicamos un desplazamiento aritmético a izquierda de una posición a la combinación 101000 representada en signo-magnitud, se obtiene:',
   ['010001', '110000', '010000', '110001'], 'B',
   'El signo (1) no se toca. La magnitud 01000 pasa a 10000: de −8 a −16.');
@@ -71,8 +71,8 @@ P('w14-21', 5, 'La fase de búsqueda de instrucción:',
   ['Implica una o varias operaciones de lectura en la memoria principal', 'Implica operaciones de lectura en el disco duro', 'Puede implicar o no operaciones de lectura en la memoria principal', NINGUNA], 'A',
   'La instrucción siempre se lee de memoria principal, en tantos accesos como posiciones ocupe.');
 P('w14-22', 5, 'El modo de direccionamiento directo relativo a registro índice se emplea en la instrucción:',
-  ['BZ (18(.4))', 'AND .15, 18(.2++)', 'SUB .2, (.5)', 'En ninguna de las anteriores instrucciones'], 'B',
-  '18(.2++) es desplazamiento + registro con autoincremento: índice. A lleva un paréntesis exterior (indirecto) y C no tiene desplazamiento ni incremento.');
+  ['BZ (18(.4))', 'AND .15, 18(.2++)', 'SUB .2, (.5)', 'En ninguna de las otras instrucciones'], 'B',
+  '18(.2++) es desplazamiento + registro con autoincremento: índice. {A} lleva un paréntesis exterior (indirecto) y {C} no tiene desplazamiento ni incremento.');
 P('w14-23', 5, 'La información relativa a la instrucción en curso se encuentra almacenada en:',
   ['El registro contador de programa', 'El registro de instrucción', 'La posición de memoria que indica el Contador de Programa', NINGUNA], 'B',
   'El IR contiene la instrucción en curso. El PC ya apunta a la siguiente.');
@@ -139,7 +139,7 @@ P('w15-12', 3, 'Indica cuál de las siguientes afirmaciones es cierta:',
 P('w15-13', 3, 'Comparando los módulos de memoria de tipo ROM, RAM y NOVRAM:',
   ['Todos tienen líneas de tipo Ai (dirección), Di (datos), OE (habilitación de lectura) y CS (selección de chip)', 'Sólo tienen en común las líneas de tipo Ai (dirección)', 'Todos tienen en común las líneas de tipo Ai (dirección) y CS (selección de chip)', 'No tienen ninguna línea en común'], 'A',
   'Todas se leen, así que comparten Ai, Di, OE y CS. La ROM no tiene WE, y la NOVRAM añade Store y Recall.',
-  { duda: 'La C tampoco es falsa, pero la A es la respuesta completa.' });
+  { duda: 'La {C} tampoco es falsa, pero la {A} es la respuesta completa.' });
 P('w15-14', 3, 'Sea un sistema computador con un bus de direcciones de 20 líneas, de las que se utilizan la A19–A10 para acceder al mapa de E/S:',
   ['El mapa de E/S es de 1 Kposiciones', 'El mapa de E/S es de 2 Kposiciones', 'El mapa de E/S es de 1 Mposiciones', NINGUNA], 'A',
   'De A10 a A19 hay 10 líneas: 2<sup>10</sup> = 1 K.');
@@ -175,7 +175,7 @@ P('w15-24', 5, 'Comparando los direccionamientos directo relativo a registro bas
   'Es al revés: el índice se modifica (recorre tablas) y el base no. El formato es equivalente.', { g: 'baseindice' });
 P('w15-25', 5, 'El que un repertorio de instrucciones sea completo significa:',
   ['Que utiliza las mismas instrucciones que la Máquina de Turing', 'Que tiene todas las operaciones aritméticas posibles', 'Que tiene todos los modos de direccionamiento y todos los tipos de operandos en todas las operaciones posibles', NINGUNA], 'D',
-  'Completo = puede calcular en tiempo finito cualquier tarea computable. La opción C se parece más a «ortogonal».', { g: 'completo' });
+  'Completo = puede calcular en tiempo finito cualquier tarea computable. La opción {C} se parece más a «ortogonal».', { g: 'completo' });
 P('w15-26', 6, 'Un Canal de E/S es:',
   ['Un registro perteneciente a un dispositivo de E/S con capacidad de provocar una interrupción', 'Un dispositivo con capacidad de acceso directo a memoria', 'Una puerta de acceso de un Controlador de Acceso Directo a Memoria', 'Un Controlador de Acceso Directo a Memoria'], 'B',
   'Es un procesador de E/S, y como tal tiene capacidad de acceso directo a memoria. Pero no es un DMAC.', { g: 'canal' });
@@ -191,7 +191,7 @@ P('w15-29', 6, 'Un Controlador de Acceso Directo a Memoria es capaz de realizar,
 P('w15-30', 4, 'En la técnica de redondeo denominada Truncamiento y Bit Menos Significativo a Uno el error cometido es:',
   ['≤ Resolución/2', '&lt; Resolución', '≤ Resolución', '&lt; Resolución/2'], 'C',
   'Si los bits eliminados son todos 0 y el último que queda es 0, forzarlo a 1 produce un error exactamente igual a la resolución. Por eso es ≤.',
-  { duda: 'La plantilla dice C, pero los apuntes del Tema 4 escriben −RES &lt; ERROR &lt; RES (sería la B). Pregúntaselo al profesor si puedes.' });
+  { duda: 'La plantilla dice {C}, pero los apuntes del Tema 4 escriben −RES &lt; ERROR &lt; RES (sería la {B}). Pregúntaselo al profesor si puedes.' });
 
 /* ---------- SEPTIEMBRE 2016 ---------- */
 P('w16-1', 1, 'En la arquitectura Von Neumann, atendiendo a los dos tipos de informaciones que se pueden leer de la Memoria Principal (instrucciones y datos):',
@@ -217,7 +217,7 @@ P('w16-7', 2, 'Dada la cadena binaria 100…00, indica los sistemas de represent
   'Binario puro: +2<sup>n−1</sup>. Exceso: +0 (aquí se cuenta como positivo). En signo-magnitud es −0 y en C1 y C2 es negativo.');
 P('w16-8', 2, 'Dado el valor equivalente decimal 0,5; indica el sistema en el que es posible obtener su representación exacta equivalente:',
   ['Es necesario un sistema en coma flotante con mantisa entera obligatoriamente', 'Sólo es posible con el binario puro', 'Es necesario un sistema en coma flotante con mantisa fracción obligatoriamente', 'En coma fija con signo'], 'D',
-  '0,5 = 2<sup>−1</sup>: en coma fija es 0,1. No hace falta coma flotante; A, B y C fallan por exigir un sistema concreto.');
+  '0,5 = 2<sup>−1</sup>: en coma fija es 0,1. No hace falta coma flotante; {A}, {B} y {C} fallan por exigir un sistema concreto.');
 P('w16-9', 2, 'Dado el estándar IEEE 754 de simple precisión, cuando E = 000…00 y M = 111…11:',
   ['Representa un valor de la zona desnormalizada', 'Representa un valor de la zona normalizada', 'Representa indeterminaciones del tipo 0/0', 'Representa el valor −∞'], 'A',
   'E = 0 y M ≠ 0 → desnormalizado (en este caso, el mayor de ellos).');
@@ -238,7 +238,7 @@ P('w16-14', 3, 'Un procesador con dos niveles de ejecución: nivel de usuario y 
   'En núcleo (el del sistema operativo) se accede a todo; en usuario, no a toda la memoria, ni a la E/S, ni a los registros especiales.');
 P('w16-15', 3, 'Dado un espacio de memoria con organización de 32 Kposiciones y 8 bits en cada posición, se puede cubrir completamente:',
   ['Con 1 módulo de 32Kx4', 'Con 8 módulos de 32Kx1', 'Con 8 módulos de 4Kx4', 'Con 2 módulos de 32Kx2'], 'B',
-  'Ocho módulos de 1 bit en paralelo dan 32Kx8. A: 32Kx4. C: 16Kx8. D: 32Kx4.', { g: 'cubrir' });
+  'Ocho módulos de 1 bit en paralelo dan 32Kx8. {A}: 32Kx4. {C}: 16Kx8. {D}: 32Kx4.', { g: 'cubrir' });
 P('w16-16', 4, 'De las cuatro formas que se puede realizar una operación (aritmética, lógica, …), la forma más rápida es mediante:',
   ['Un circuito combinacional', 'Un circuito secuencial con la unidad de control de la CPU', 'Un circuito secuencial con unidad de control propia', NINGUNA], 'A',
   'El combinacional tarda una sola fase. El programa es la más lenta.', { g: 'formas' });
@@ -247,7 +247,7 @@ P('w16-17', 4, 'Una unidad operativa capaz de realizar operaciones tanto de dato
   'Lo habitual son dos bancos, pero no es obligatorio. Fíjate en «debe» frente a «puede» o «suele».', { g: 'bancos' });
 P('w16-18', 4, 'La multiplicación de un número por una potencia de dos:',
   ['Hay que realizarla obligatoriamente con un circuito desplazador', 'Puede provocar desbordamiento', 'Debe realizarse con un circuito secuencial multiplicador obligatoriamente', NINGUNA], 'B',
-  'Desplazar a la izquierda aumenta el valor y puede salirse del rango. A y C fallan por «obligatoriamente».', { g: 'mul2' });
+  'Desplazar a la izquierda aumenta el valor y puede salirse del rango. {A} y {C} fallan por «obligatoriamente».', { g: 'mul2' });
 P('w16-19', 4, 'La operación de extensión de signo de un valor representado en exceso Z (con el mismo exceso en ambos sistemas):',
   ['Implica rellenar las posiciones sobrantes con “1s” si el valor es positivo y con “0s” si el valor es negativo', 'Implica rellenar las posiciones sobrantes con “1s” siempre', 'Implica rellenar las posiciones sobrantes con “0s” si el valor es positivo y con “1s” si el valor es negativo', 'Implica rellenar las posiciones sobrantes con “0s” siempre'], 'D',
   'Lo que se guarda es A + Z en binario natural. Si Z no cambia, el número guardado tampoco: ceros a la izquierda.', { g: 'extexceso' });
@@ -268,8 +268,8 @@ P('w16-24', 5, 'Comparando los direccionamientos directo relativo a registro bas
   'La dirección efectiva es registro + desplazamiento en los dos. La diferencia es que el índice además se modifica.', { g: 'baseindice' });
 P('w16-25', 5, 'El que un repertorio de instrucciones sea “eficaz” implica:',
   ['Que tenga cuantas más instrucciones mejor', 'Que utilice tan sólo cuatro instrucciones como la Máquina de Turing', 'Que sea capaz de realizar cualquier tarea computable', 'Que para la tarea computable que realice dedique el menor tiempo posible'], 'D',
-  'La opción C es la definición de <b>completo</b>. Eficaz se refiere a la velocidad de cálculo.',
-  { nota: 'Corregida: la plantilla de Wuolah marca la C, pero contradice los apuntes (Tema 5, 5.4) y el examen de septiembre de 2019 (nº 25).', g: 'eficaz' });
+  'La opción {C} es la definición de <b>completo</b>. Eficaz se refiere a la velocidad de cálculo.',
+  { nota: 'Corregida: la plantilla de Wuolah marca la {C}, pero contradice los apuntes (Tema 5, 5.4) y el examen de septiembre de 2019 (nº 25).', g: 'eficaz' });
 P('w16-26', 6, 'Un Canal de E/S:',
   ['Es un Controlador de Acceso Directo a Memoria', 'Es un registro perteneciente a un dispositivo de E/S con capacidad de provocar una interrupción', 'No tiene capacidad de acceso directo a memoria', NINGUNA], 'D',
   'Es un procesador de E/S, y sí tiene capacidad de acceso directo a memoria.', { g: 'canal' });
@@ -278,7 +278,7 @@ P('w16-27', 6, 'Cuando en una interrupción el dispositivo que interrumpe sumini
   'Es la definición. Enmascarable se refiere a si se puede inhibir, que es otra clasificación.', { g: 'vectordef' });
 P('w16-28', 6, 'En la Gestión Centralizada de Prioridades:',
   ['El recurso indica siempre quién se queda con la fase de servicio', 'Un dispositivo único indica quién se queda con la fase de servicio', 'Los mismos peticionarios se ponen de acuerdo entre sí para determinar quién se queda con el uso del recurso', NINGUNA], 'B',
-  'Hay un árbitro único. La opción C es la distribuida.');
+  'Hay un árbitro único. La opción {C} es la distribuida.');
 P('w16-29', 6, 'Un Controlador de Acceso Directo a Memoria es capaz de realizar, sin intervención alguna de la CPU:',
   ['Varias operaciones de E/S completas', 'Una operación de E/S completa', 'La transferencia completa y seguida de todos los bloques de información', NINGUNA], 'D',
   'Solo garantiza la transferencia de <b>un</b> bloque, y esa opción no está.', { g: 'dmabloque' });

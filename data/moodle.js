@@ -1,11 +1,13 @@
 // Banco de preguntas. P(id, tema, enunciado, [a, b, c, d], correcta, explicación, extra)
 //  - El origen sale del prefijo del id: m = Moodle, w = Wuolah (examen de otro año), n = nueva (inventada).
+//  - Las opciones salen mezcladas: en los textos, la letra de una opción va entre llaves («la {C}») y se cambia
+//    por la que le toque. Ninguna opción puede depender de su sitio («las anteriores»).
 //  - extra.g:    grupo de preguntas casi iguales; un simulacro nunca mete dos del mismo grupo.
 //  - extra.duda: la respuesta es discutible; se avisa y se explica por qué.
 //  - extra.nota: corrección o aclaración sobre el original.
 const PREGUNTAS = [];
 const P = (id, t, q, o, r, e, extra = {}) => PREGUNTAS.push({ id, t, q, o, r: 'ABCD'.indexOf(r), e, ...extra });
-const NINGUNA = 'Ninguna de las afirmaciones anteriores es correcta';
+const NINGUNA = 'Ninguna de las otras afirmaciones es correcta';
 
 /* ---------- TEMA 1 ---------- */
 P('m1-1', 1, 'En un computador de dos direcciones, para realizar la suma del contenido de dos posiciones de memoria y almacenar el resultado en una tercera dirección, son necesarias:',
@@ -16,8 +18,8 @@ P('m1-2', 1, 'La unidad aritmética lógica realiza:',
   'La ALU opera con los datos (aritméticas, lógicas y desplazamientos). Los accesos a memoria y la decodificación son cosa de la Unidad de Control.');
 P('m1-3', 1, 'Dada la secuencia de instrucciones: ADD .3, #128, SUB .2, 10 y MOVE 15, .1, almacenadas a partir de la posición de memoria 200h; si cada instrucción ocupa dos posiciones de memoria, ¿a partir de qué posición se encuentra almacenada la instrucción SUB .2, 10?',
   ['202', '204', '204h', NINGUNA], 'D',
-  'ADD ocupa 200h y 201h, así que SUB empieza en 202h. La opción A dice 202 sin la «h», es decir, 202 en decimal (= CAh), que es otra dirección.',
-  { duda: 'Es una pregunta con trampa: solo la opción C lleva «h», lo que apunta a que el despiste está hecho a propósito. Si en el examen apareciera «202h», esa sería la correcta.' });
+  'ADD ocupa 200h y 201h, así que SUB empieza en 202h. La opción {A} dice 202 sin la «h», es decir, 202 en decimal (= CAh), que es otra dirección.',
+  { duda: 'Es una pregunta con trampa: solo la opción {C} lleva «h», lo que apunta a que el despiste está hecho a propósito. Si en el examen apareciera «202h», esa sería la correcta.' });
 P('m1-4', 1, 'Sea un formato de instrucción para un computador de una dirección, con 16 bits en el campo de dirección de operando, dicho formato permite diferenciar un total de:',
   ['16 posiciones de memoria', '64 Kposiciones de memoria', '64 posiciones de memoria', '16 registros de propósito general'], 'B',
   'Con 16 bits se distinguen 2<sup>16</sup> = 65 536 = 64 K posiciones.');
@@ -34,7 +36,7 @@ P('m1-7', 1, 'En un computador de cero direcciones:',
 P('m1-8', 1, '¿Dónde se encuentra la siguiente instrucción a ejecutar en un computador de 4 direcciones?',
   ['En el quinto campo de dirección del formato de la instrucción actual', 'En el contador de programa', 'En el cuarto campo de dirección del formato de la instrucción actual', 'En algún lugar de la jerarquía de memoria'], 'D',
   'En el cuarto campo está la <b>dirección</b> de la siguiente instrucción, no la instrucción. La instrucción en sí está en memoria.',
-  { duda: 'Pregunta con trampa. Si se leyera como «¿dónde se indica la siguiente instrucción?», sería la C. Tal y como está escrita, la D es la única literalmente cierta.' });
+  { duda: 'Pregunta con trampa. Si se leyera como «¿dónde se indica la siguiente instrucción?», sería la {C}. Tal y como está escrita, la {D} es la única literalmente cierta.' });
 P('m1-9', 1, '¿Cuándo no es necesario el registro de instrucción en un computador?',
   ['Cuando el computador es de 4 direcciones', 'Cuando todas las instrucciones tienen el mismo formato', 'Siempre es necesario', NINGUNA], 'C',
   'El IR guarda la instrucción mientras se decodifica y ejecuta: hace falta siempre. El que sobra en cuatro direcciones es el PC.', { g: 'ir' });
@@ -76,7 +78,7 @@ P('m2-10', 2, 'En el estándar IEEE P754 de simple precisión, si E = 00000000, 
   'E = 0 y M ≠ 0 es zona desnormalizada: V = 0,M · 2<sup>−126</sup>. Con todo unos, 0,M = 1 − 2<sup>−23</sup>. El exponente es −126, no −127.');
 P('m2-11', 2, 'La mantisa 0,100100010 está normalizada:',
   ['Únicamente si la base del exponente es 2 u 8', 'Únicamente si la base del exponente es 2 o 4', 'Si la base del exponente es 8 o 16', NINGUNA], 'C',
-  'Está normalizada en cualquier base 2<sup>k</sup> porque el primer bit ya es 1 (el primer dígito nunca es cero). A y B fallan por el «únicamente»; C es cierta porque no excluye a las demás.');
+  'Está normalizada en cualquier base 2<sup>k</sup> porque el primer bit ya es 1 (el primer dígito nunca es cero). {A} y {B} fallan por el «únicamente»; {C} es cierta porque no excluye a las demás.');
 P('m2-12', 2, 'Dado el número en formato de coma flotante +0,000000011110 × 4<sup>−4</sup> (con la mantisa en binario representada en base 4):',
   ['+0,011110000000 × 4<sup>−7</sup> es su representación normalizada', '+0,111100000000 × 2<sup>−8</sup> es su representación normalizada', '+0,011110000000 × 2<sup>−7</sup> es su representación normalizada', 'No puede tener representación normalizada'], 'A',
   'En base 4 los bits van de dos en dos: 00 00 00 01 11 10. Se quitan los 3 primeros dígitos nulos (6 bits) y el exponente baja 3: 4<sup>−7</sup>. El primer dígito, 01, ya no es cero aunque su primer bit sí lo sea.');
@@ -108,7 +110,7 @@ P('m3-8', 3, 'Una memoria caché:',
   'Guarda copias de la memoria principal, es más pequeña y lo que aumenta es la velocidad. El espacio de trabajo lo aumenta la memoria virtual.');
 P('m3-9', 3, 'Dado un espacio de memoria con organización de 128 Kposiciones y 8 bits en cada posición. Se puede cubrir completamente:',
   ['Con 4 módulos de 32Kx4', 'Con 4 módulos de 8Kx8', 'Con 8 módulos de 16Kx8', NINGUNA], 'C',
-  '8 × 16K = 128K posiciones, todas de 8 bits. A solo da 64Kx8 y B, 32Kx8.', { g: 'cubrir' });
+  '8 × 16K = 128K posiciones, todas de 8 bits. {A} solo da 64Kx8 y {B}, 32Kx8.', { g: 'cubrir' });
 P('m3-10', 3, 'Dado un módulo de memoria NOVRAM, además de las líneas de alimentación, las Ai (dirección), las Di (datos), la OE (habilitación de lectura), WE (habilitación de escritura) y CS (selección de chip), ¿qué líneas necesita?:',
   ['No necesita ninguna línea adicional', 'On/Off', 'Recall y Store', NINGUNA], 'C',
   'La NOVRAM es una RAM con una copia no volátil: Store guarda la RAM en la EEPROM y Recall la recupera.', { g: 'novram' });
@@ -122,8 +124,8 @@ P('m4-2', 4, 'En el rango de los números positivos, la extensión de signo se h
   'Los positivos en C1 y C2 empiezan por 0 y se rellenan con ceros. En exceso Z con el mismo Z se rellena siempre con ceros.');
 P('m4-3', 4, 'En una operación de suma en coma flotante, la suma de los exponentes se realiza para:',
   ['Conocer la mantisa a desplazar y el número de desplazamientos a realizar', 'Poder hacer la extensión de signo de la mantisa', 'Poder hacer la extensión de signo del exponente', NINGUNA], 'D',
-  'En la suma los exponentes <b>se restan</b>, no se suman. Lo de la opción A es para lo que sirve esa resta. Los exponentes se suman en la multiplicación.',
-  { duda: 'Es una trampa o una errata del enunciado. Si en el examen pone «la <b>resta</b> de los exponentes», la respuesta es la A.' });
+  'En la suma los exponentes <b>se restan</b>, no se suman. Lo de la opción {A} es para lo que sirve esa resta. Los exponentes se suman en la multiplicación.',
+  { duda: 'Es una trampa o una errata del enunciado. Si en el examen pone «la <b>resta</b> de los exponentes», la respuesta es la {A}.' });
 P('m4-4', 4, 'Sea 0,111101 una representación a la que se le aplican las tres técnicas de redondeo estudiadas, eliminando dos bits, se tendrá como resultado:',
   ['0,1110 si aplicamos la técnica del redondeo propiamente dicho', '0,1111 aplicando cualquiera de las técnicas de redondeo', '1,0000 si aplicamos la técnica de truncamiento y bit menos significativo', NINGUNA], 'B',
   'Truncar: 0,1111. Redondeo: lo que sobra (01) es menos de la mitad → 0,1111. Truncar y último bit a 1: ya es 1 → 0,1111.');
@@ -148,7 +150,7 @@ P('m4-10', 4, 'Un coprocesador matemático:',
 
 /* ---------- TEMA 5 ---------- */
 P('m5-1', 5, 'Si tenemos dispositivos de memoria con tiempos de acceso de 201 ns, ¿en qué sistema se realizarán correctamente las lecturas y escrituras?:',
-  ['En el que emplee 4 ciclos de 49 ns cada ciclo', 'En el que emplee 5 ciclos de 100 ns cada ciclo', 'En el que emplee 2 ciclos de 100 ns cada ciclo', 'En ningún caso expuesto en a), b) y c)'], 'B',
+  ['En el que emplee 4 ciclos de 49 ns cada ciclo', 'En el que emplee 5 ciclos de 100 ns cada ciclo', 'En el que emplee 2 ciclos de 100 ns cada ciclo', 'En ninguno de los otros casos'], 'B',
   'Hay que dar al menos 201 ns: 4×49 = 196 (no), 2×100 = 200 (no, por 1 ns), 5×100 = 500 (sí).');
 P('m5-2', 5, 'Un repertorio de instrucciones de un computador se dice que es completo si puede realizar cualquier tarea computable:',
   ['Todos los repertorios de instrucciones completos son igual de eficaces (el tiempo que tardan en realizar la misma tarea coincide en todos ellos)', 'Por lo tanto, cuantas más instrucciones tenga el repertorio más completo será', 'Puede haber repertorios con tan sólo dos instrucciones que sean completos y otros que con bastantes más no lo sean', NINGUNA], 'C',
@@ -177,7 +179,7 @@ P('m5-9', 5, 'La información del Registro Contador de Fases y Periodos:',
   'La UC genera las señales de control a partir de la instrucción (IR), el estado (SR) y el periodo en el que está. Las interrupciones se atienden al acabar la instrucción en curso.');
 P('m5-10', 5, 'Dadas las instrucciones RET (Retorno de Subrutina) y CALL (Llamada a Subrutina):',
   ['Ambas son instrucciones de bifurcación incondicionales', 'Sólo una de ellas es de bifurcación', 'Ambas son instrucciones de bifurcación condicionales', 'Ninguna de las dos es de bifurcación'], 'A',
-  'Las dos cambian el PC y no comprueban ninguna condición.', { nota: 'En el original las opciones venían etiquetadas A, B, A, B por error.' });
+  'Las dos cambian el PC y no comprueban ninguna condición.', { nota: 'En el original había letras de opción repetidas por error.' });
 
 /* ---------- TEMA 6 ---------- */
 P('m6-1', 6, 'Además del Controlador de Acceso Directo a Memoria (DMAC), otros dispositivos de E/S con capacidad de acceso directo a memoria:',

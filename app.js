@@ -10,9 +10,11 @@ const guardar = (clave, valor) => {
   try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin almacenamiento la web funciona igual */ }
 };
 
-let examen = leer('ec-examen', null); // { titulo, ids, resp, fin, entregado }; fin = null: sin tiempo
+let examen = leer('ec-examen', null); // { titulo, ids, resp, orden, fin, entregado }; fin = null: sin tiempo
 if (examen?.ids.some((id) => !porId[id])) examen = null; // guardado con un banco de preguntas anterior
 let reloj;
+// Orden en que salen las opciones: { id: [2, 0, 3, 1] }. Nuevo en cada visita; un simulacro guarda el suyo.
+let orden = {};
 
 /* ---------- Preguntas ---------- */
 const ORIGENES = { m: 'Moodle', w: 'Wuolah', n: 'Inventada' };
@@ -23,11 +25,13 @@ const cita = (p) => {
 };
 
 function explicacion(p) {
+  const letra = (i) => 'ABCD'[orden[p.id].indexOf(i)];
+  const conLetras = (texto) => texto.replace(/\{([A-D])\}/g, (_, l) => letra('ABCD'.indexOf(l)));
   const parecidas = p.g ? PREGUNTAS.filter((x) => x.g === p.g && x !== p && x.id[0] !== 'n') : [];
   return `<div class="explicacion">
-    <p><b>Correcta: ${'ABCD'[p.r]}.</b> ${p.e}</p>
-    ${p.duda ? `<p class="aviso"><b>Respuesta discutible.</b> ${p.duda}</p>` : ''}
-    ${p.nota ? `<p class="aviso"><b>Nota.</b> ${p.nota}</p>` : ''}
+    <p><b>Correcta: ${letra(p.r)}.</b> ${conLetras(p.e)}</p>
+    ${p.duda ? `<p class="aviso"><b>Respuesta discutible.</b> ${conLetras(p.duda)}</p>` : ''}
+    ${p.nota ? `<p class="aviso"><b>Nota.</b> ${conLetras(p.nota)}</p>` : ''}
     ${parecidas.length ? `<p class="parecidas"><b>Muy parecida en:</b> ${parecidas.map(cita).join(' · ')}</p>` : ''}
   </div>`;
 }
@@ -35,12 +39,13 @@ function explicacion(p) {
 function tarjeta(p, num, elegida, corregida) {
   // En el test por tema se corrige al elegir: con un nombre por opción, el teclado puede recorrerlas sin contestar.
   const nombre = (i) => (corregida === undefined ? `${p.id}/${i}` : p.id);
-  const opciones = p.o.map((texto, i) => {
+  orden[p.id] ??= barajar([0, 1, 2, 3]);
+  const opciones = orden[p.id].map((i, sitio) => {
     const clase = !corregida ? '' : i === p.r ? 'bien' : i === elegida ? 'mal' : '';
     const marca = !corregida ? '' : i === p.r ? (i === elegida ? 'Correcta, la tuya' : 'Correcta') : i === elegida ? 'Tu respuesta' : '';
     return `<label class="opcion ${clase}">
       <input type="radio" name="${nombre(i)}" value="${i}" ${i === elegida ? 'checked' : ''} ${corregida ? 'disabled' : ''}>
-      <span class="letra" aria-hidden="true">${'ABCD'[i]}</span><span>${texto}</span>
+      <span class="letra" aria-hidden="true">${'ABCD'[sitio]}</span><span>${p.o[i]}</span>
       ${marca ? `<span class="marca-op">${marca}</span>` : ''}</label>`;
   }).join('');
   return `<fieldset class="pregunta" id="p-${p.id}" tabindex="-1">
@@ -116,6 +121,7 @@ function paginaExamen() {
   if (!examen.entregado && examen.fin && Date.now() >= examen.fin) entregar();
   const preguntas = examen.ids.map((id) => porId[id]);
   const { entregado, resp } = examen;
+  orden = examen.orden ??= {};
   app.innerHTML = `
     <h1>${examen.titulo}</h1>
     ${entregado ? resultado(preguntas) : ''}
@@ -129,6 +135,7 @@ function paginaExamen() {
     </div>
     ${preguntas.map((p, i) => tarjeta(p, i + 1, resp[p.id], entregado)).join('')}
     <p class="botones">${entregado ? '<a class="boton" href="#/simulacro">Hacer otro</a>' : '<button class="principal" id="entregar-fin">Entregar</button>'}</p>`;
+  guardar('ec-examen', examen); // con el orden de las opciones, para que no cambie al volver
   if (entregado) return;
   pintarEstado();
   if (!examen.fin) return;
@@ -255,6 +262,7 @@ app.addEventListener('click', (ev) => {
 /* ---------- Rutas ---------- */
 function ruta() {
   clearInterval(reloj);
+  orden = {};
   const [, pagina = '', t, ap = '1'] = location.hash.split('/');
   if (pagina === 'simulacro') simulacros();
   else if (pagina === 'examen') paginaExamen();

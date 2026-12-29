@@ -56,13 +56,13 @@ P('n2-2', 2, '¿Qué valores representa la combinación 10000001 en C1 y en sign
   'C1: se invierte, 01111110 = 126 → −126. Signo-magnitud: signo 1 y magnitud 0000001 → −1.');
 P('n2-3', 2, 'La representación en complemento a 2 con 8 bits del valor −45 es:',
   ['11010011', '11010010', '10101101', '00101101'], 'A',
-  '45 = 00101101 → se invierte: 11010010 → se suma 1: 11010011. La B es el C1 y la C, signo-magnitud.');
+  '45 = 00101101 → se invierte: 11010010 → se suma 1: 11010011. La {B} es el C1 y la {C}, signo-magnitud.');
 P('n2-4', 2, 'La combinación 11110110 representa, en C2 y en exceso 128:',
   ['−9 y +118 respectivamente', '+118 y −10 respectivamente', '−118 y +10 respectivamente', '−10 y +118 respectivamente'], 'D',
   'En binario natural vale 246. C2: 246 − 256 = −10. Exceso 128: 246 − 128 = 118.');
 P('n2-5', 2, 'En el estándar IEEE 754 de simple precisión, el valor +1 se representa con:',
   ['E = 00000001 y M = 000…00', 'E = 01111111 y M = 000…00', 'E = 00000000 y M = 100…00', 'E = 01111111 y M = 100…00'], 'B',
-  '1 = 1,0 × 2<sup>0</sup> → E = 0 + 127 = 127 y M = 0 (el 1 es el bit implícito). La D vale 1,5.');
+  '1 = 1,0 × 2<sup>0</sup> → E = 0 + 127 = 127 y M = 0 (el 1 es el bit implícito). La {D} vale 1,5.');
 P('n2-6', 2, 'La combinación C0A00000h, en el estándar IEEE 754 de simple precisión, representa el valor:',
   ['−5', '−2,5', '+5', '−1,25'], 'A',
   '1 10000001 0100…0: negativo, E = 129 → 2<sup>2</sup>, mantisa 1,01<sub>2</sub> = 1,25. −1,25 × 4 = −5.');
@@ -98,7 +98,7 @@ P('n2-16', 2, 'Entre las ventajas de los sistemas de residuos se encuentra:',
   'Las otras tres son precisamente sus inconvenientes.');
 P('n2-17', 2, 'En la codificación de Huffman:',
   ['Todos los caracteres emplean el mismo número de bits', 'Los caracteres más usados tienen asociados los códigos más cortos', 'Se codifican las diferencias entre informaciones sucesivas', NINGUNA], 'B',
-  'Es un código dependiente de la frecuencia. La opción C es la codificación diferencial.');
+  'Es un código dependiente de la frecuencia. La opción {C} es la codificación diferencial.');
 P('n2-18', 2, 'En una transmisión con código de paridad par se alteran dos bits de la misma combinación:',
   ['El error se detecta y se corrige', 'El error se detecta, pero no se corrige', 'El error no se detecta', NINGUNA], 'C',
   'Al cambiar dos bits la paridad sigue siendo par. La paridad solo detecta un número impar de errores.');
@@ -130,7 +130,7 @@ P('n3-5', 3, 'Si en una decodificación incompleta se dejan sin utilizar dos lí
   '2<sup>2</sup> = 4 combinaciones de los bits ignorados llevan a la misma posición.');
 P('n3-6', 3, 'La conexión en serie de la memoria caché:',
   ['Se puede quitar del sistema sin hacer modificaciones', 'No penaliza los fallos', 'Permite que otros maestros usen el bus mientras la CPU trabaja con la caché', NINGUNA], 'C',
-  'Es su gran ventaja, sobre todo con varios procesadores. A y B son ventajas de la conexión en paralelo.');
+  'Es su gran ventaja, sobre todo con varios procesadores. {A} y {B} son ventajas de la conexión en paralelo.');
 P('n3-7', 3, 'Una memoria caché en conexión serie tiene un tiempo de acceso de 10 ns y una tasa de aciertos del 90%. Si el acceso a memoria principal cuesta 100 ns, el tiempo medio de acceso es:',
   ['19 ns', '20 ns', '55 ns', '100 ns'], 'B',
   'En serie siempre se paga la caché: 10 + 0,1 × 100 = 20 ns. En paralelo sería 0,9 × 10 + 0,1 × 100 = 19 ns, porque el fallo no penaliza.');
@@ -154,7 +154,7 @@ P('n3-13', 3, 'El tiempo de acceso de un disco magnético de cabeza móvil, esta
   'Búsqueda = colocar el brazo en la pista. Latencia = esperar a que pase la información. El arranque solo cuenta con el disco parado.');
 P('n3-14', 3, 'En un conjunto de discos RAID 5:',
   ['Todos los discos contienen datos y redundancia', 'Un disco se dedica exclusivamente a la redundancia', 'Cada disco es copia exacta de otro', 'No existe redundancia'], 'A',
-  'La opción B es RAID 3 y la C, RAID 1 (espejo).');
+  'La opción {B} es RAID 3 y la {C}, RAID 1 (espejo).');
 P('n3-15', 3, 'En una memoria entrelazada de orden inferior con 4 bancos, la dirección 13 se encuentra en:',
   ['El banco 0', 'El banco 1', 'El banco 2', 'El banco 3'], 'B',
   'Los dos bits de menos peso eligen el banco: 13 = 1101<sub>2</sub> → 01 → banco 1.');
@@ -169,7 +169,7 @@ P('n3-18', 3, 'La cinta magnética y el disco magnético:',
   'En la cinta hay que recorrer todo lo anterior. En el disco se va directamente a la pista.');
 P('n3-19', 3, 'La tabla TLB (Translation Lookaside Buffer):',
   ['Contiene los elementos de la tabla de páginas empleados recientemente', 'Contiene los datos más usados de la memoria principal', 'Es la tabla de vectores de interrupción', NINGUNA], 'A',
-  'Acelera la traducción de direcciones virtuales. La opción B describe la memoria caché.');
+  'Acelera la traducción de direcciones virtuales. La opción {B} describe la memoria caché.');
 P('n3-20', 3, 'En un sistema con mapa de memoria común:',
   ['Son necesarias instrucciones específicas de E/S', 'Los módulos de E/S ocupan posiciones del mismo mapa que la memoria', 'Existen dos mapas independientes', 'No puede haber dispositivos de E/S'], 'B',
   'A la E/S se accede con las instrucciones normales de memoria, y lo que ocupa se le resta a la memoria.');
@@ -183,13 +183,13 @@ P('n4-2', 4, 'Al extender a 8 bits la representación 1011, en signo-magnitud, s
   'El signo pasa al primer bit y la magnitud 011 se completa con ceros: −3.');
 P('n4-3', 4, 'La representación 0110 está en exceso 2<sup>3</sup>. Al pasarla a 8 bits en exceso 2<sup>7</sup> se obtiene:',
   ['00000110', '11110110', '10000110', '01111110'], 'D',
-  '0110 = 6 − 8 = −2 → −2 + 128 = 126 = 01111110. La A sería la correcta si se mantuviese el exceso 2<sup>3</sup>.');
+  '0110 = 6 − 8 = −2 → −2 + 128 = 126 = 01111110. La {A} sería la correcta si se mantuviese el exceso 2<sup>3</sup>.');
 P('n4-4', 4, 'Al aplicar un desplazamiento aritmético a la derecha de una posición a 11101000, representado en C2, se obtiene:',
   ['01110100', '11110100', '11010000', '10110100'], 'B',
-  'Entra una copia del signo: de −24 a −12. La A es el desplazamiento lógico.');
+  'Entra una copia del signo: de −24 a −12. La {A} es el desplazamiento lógico.');
 P('n4-5', 4, 'Al aplicar un desplazamiento circular a la izquierda de una posición a 10010110 se obtiene:',
   ['00101100', '01001011', '00101101', '10101101'], 'C',
-  'El 1 que sale por la izquierda entra por la derecha. La A es el desplazamiento lógico.');
+  'El 1 que sale por la izquierda entra por la derecha. La {A} es el desplazamiento lógico.');
 P('n4-6', 4, 'Al representar 0,10101110 con 4 bits de parte fracción se obtiene:',
   ['0,1010 con las tres técnicas de redondeo', '0,1011 con las tres técnicas de redondeo', '0,1010 con truncamiento y 0,1011 con las otras dos técnicas', '0,1011 con truncamiento y 0,1010 con las otras dos técnicas'], 'C',
   'Truncar: 0,1010. Sobra 1110, más de la mitad: redondear da 0,1011. Forzar el último bit a 1 también da 0,1011.', { g: 'redondeo' });
@@ -245,7 +245,7 @@ P('n5-5', 5, 'Sea el registro .2 = 1000h y operandos de 2 posiciones de memoria.
   'Primero se calcula la dirección con el valor actual y luego se incrementa el registro.');
 P('n5-6', 5, 'Un repertorio de instrucciones es ortogonal cuando:',
   ['Puede realizar cualquier tarea computable', 'Cada operación puede realizarse con cualquier tipo de operando y cualquier modo de direccionamiento', 'Todas las instrucciones tienen el mismo tamaño', 'Realiza las tareas en el menor tiempo posible'], 'B',
-  'A es completo y D es eficaz. Regular significa que no hay casos especiales.');
+  '{A} es completo y {D} es eficaz. Regular significa que no hay casos especiales.');
 P('n5-7', 5, 'Un desbordamiento en una operación aritmética que provoca una ruptura de secuencia es:',
   ['Una interrupción externa', 'Una ruptura de secuencia programada', 'Una excepción o cepo (trap)', 'Una bifurcación con retorno'], 'C',
   'La causa es interna a la CPU y no la provoca una instrucción de bifurcación.');
@@ -295,7 +295,7 @@ P('n6-3', 6, 'En la E/S programada con encuesta (polling):',
   'Es sencilla, pero la CPU pierde tiempo preguntando.');
 P('n6-4', 6, 'Un DMAC programado en modo byte:',
   ['Retiene los buses hasta transferir el bloque completo', 'Toma los buses para una transferencia y los devuelve a la CPU', 'No necesita utilizar los buses', 'Necesita que la CPU ejecute una instrucción por cada dato'], 'B',
-  'La opción A es el modo continuo (BLOCK). El modo demanda (BURST) mantiene el bus mientras el módulo de E/S tenga datos.');
+  'La opción {A} es el modo continuo (BLOCK). El modo demanda (BURST) mantiene el bus mientras el módulo de E/S tenga datos.');
 P('n6-5', 6, 'Para programar un DMAC, la CPU NO necesita indicarle:',
   ['La dirección inicial de memoria', 'El número de informaciones a transferir', 'El sentido de la transferencia', 'La dirección de la siguiente instrucción del programa'], 'D',
   'Eso es cosa del PC de la CPU. Al DMAC se le da: periférico, dirección de memoria, cantidad y sentido.');
@@ -337,7 +337,7 @@ P('n6-17', 6, 'Una gestión de prioridad híbrida:',
   'Por ejemplo, un árbitro decide entre varios grupos y dentro de cada grupo se usa una daisy-chain.');
 P('n6-18', 6, 'En una transferencia elemental asíncrona con interbloqueo (handshaking):',
   ['La CPU marca el ritmo y no sabe si el periférico ha respondido', 'Cada señal espera a la respuesta de la otra parte, así que es correcta sean cuales sean los tiempos', 'No hace falta ninguna señal de aceptación', NINGUNA], 'B',
-  'La A describe la transferencia síncrona. El inconveniente de esperar siempre es que, si el periférico no contesta, la operación se queda bloqueada.');
+  'La {A} describe la transferencia síncrona. El inconveniente de esperar siempre es que, si el periférico no contesta, la operación se queda bloqueada.');
 P('n6-19', 6, 'Con 6 bits para direccionar puertas de E/S, el mapa de E/S tiene:',
   ['6 puertas', '12 puertas', '32 puertas', '64 puertas'], 'D',
   'p bits direccionan 2^p puertas: 2⁶ = 64.');

@@ -57,7 +57,7 @@ P('w17-18', 4, 'La multiplicación de un número por una potencia de dos, se pue
   'Izquierda multiplica, derecha divide. Cuidado con los «exclusivamente».', { g: 'mul2' });
 P('w17-19', 4, 'La operación de extensión de signo de un valor representado en exceso 2<sup>n−1</sup> (con el mismo exceso en ambos sistemas y siendo ‘n’ el nº de bits del formato de representación de partida):',
   ['No se puede realizar', 'Implica rellenar las posiciones sobrantes con “1s”', 'Implica rellenar las posiciones sobrantes con “0s”', 'Se puede realizar con cierta similitud con el Complemento a 2'], 'C',
-  'Mismo exceso → ceros, como en binario natural. La opción D sería para cuando el exceso cambia a 2<sup>m−1</sup>.', { g: 'extexceso' });
+  'Mismo exceso → ceros, como en binario natural. La opción {D} sería para cuando el exceso cambia a 2<sup>m−1</sup>.', { g: 'extexceso' });
 P('w17-20', 4, 'Un procesador, por ejemplo de E/S, que acompaña a la CPU y no es coprocesador:',
   ['No puede tener instrucciones propias', 'No es un procesador', 'Tiene contador de programa', NINGUNA], 'C',
   'Justo eso es lo que lo distingue de un coprocesador: ejecuta su propio programa con su propio PC.');
@@ -81,13 +81,13 @@ P('w17-26', 6, 'En un sistema computador basado en la CPU 8086, un Procesador de
   'Ejecuta su propio programa de canal y accede directamente a memoria. No es ni un coprocesador ni un simple DMAC.');
 P('w17-27', 6, 'Una interrupción vectorizada:',
   ['Se atiende siempre', 'Tiene siempre su vector de interrupción definido en las primeras posiciones del mapa de memoria del sistema', 'Implica que la CPU ejecute la Rutina de Tratamiento de la Interrupción cuando se provoque y atienda', NINGUNA], 'C',
-  'Puede estar inhibida (A falla) y la tabla de vectores no tiene por qué estar al principio de la memoria (eso es típico del 8086).', { g: 'vectorizada' });
+  'Puede estar inhibida ({A} falla) y la tabla de vectores no tiene por qué estar al principio de la memoria (eso es típico del 8086).', { g: 'vectorizada' });
 P('w17-28', 4, 'Si cuando redondeamos el valor 0,011001 se obtiene el valor 0,0111, ¿qué técnica se ha aplicado?:',
   ['Cualquiera de las tres técnicas estudiadas', 'La del truncamiento y bit menos significativo a 1 exclusivamente', 'La del truncamiento y bit menos significativo a 1 y la del redondeo propiamente dicho', 'Con ninguna de las tres técnicas estudiadas se obtiene ese valor'], 'B',
   'Truncar da 0,0110; redondear también (sobra 01, menos de la mitad). Solo forzando el último bit a 1 sale 0,0111.', { g: 'redondeo' });
 P('w17-29', 6, 'Un Controlador de Acceso Directo a Memoria es capaz de realizar, sin intervención alguna de la CPU:',
   ['Varias operaciones de E/S seguidas', 'La transferencia de varios bloques sin intervención alguna de la CPU', 'Una operación de E/S completa siempre', NINGUNA], 'D',
-  'Lo correcto sería «un bloque», y no está entre las opciones. C falla por el «siempre».', { g: 'dmabloque' });
+  'Lo correcto sería «un bloque», y no está entre las opciones. {C} falla por el «siempre».', { g: 'dmabloque' });
 P('w17-30', 4, 'En la técnica denominada Truncamiento, el error que se comete es:',
   ['≤ Resolución/2', '≤ Resolución', '&lt; Resolución', '&lt; Resolución/2'], 'C',
   'Nunca llega a la resolución. El ≤ Resolución/2 es del redondeo propiamente dicho.', { g: 'errtrunc' });
@@ -137,7 +137,7 @@ P('w18-14', 3, 'Los algoritmos de reemplazo en un sistema de Memoria Caché:',
   'Siempre hardware. El sistema operativo interviene en la memoria virtual.', { g: 'cachehw' });
 P('w18-15', 3, 'Dado un espacio de memoria con organización de 64 Kposiciones y 32 bits en cada posición. Se puede cubrir completamente:',
   ['Con 4 módulos de 32Kx16', 'Con 4 módulos de 8Kx32', 'Con 8 módulos de 8Kx8', NINGUNA], 'A',
-  'Dos módulos por fila (16+16 bits) y dos filas (32K+32K). B da 32Kx32 y C da 16Kx32.', { g: 'cubrir' });
+  'Dos módulos por fila (16+16 bits) y dos filas (32K+32K). {B} da 32Kx32 y {C} da 16Kx32.', { g: 'cubrir' });
 P('w18-16', 4, 'De las formas posibles para realizar una operación (aritmética, lógica, …) en un computador, la más rápida es:',
   ['Mediante un circuito secuencial con unidad de control propia', 'Mediante un programa', 'Mediante un circuito secuencial con unidad de control la misma que la de la CPU', NINGUNA], 'D',
   'La más rápida es el circuito combinacional, que no está en las opciones.', { g: 'formas' });
@@ -161,16 +161,16 @@ P('w18-22', 5, 'El modo de direccionamiento indirecto absoluto a memoria en una 
   'Hay que leer el puntero con la dirección destino. Como es incondicional, se lee siempre.', { g: 'indirecto' });
 P('w18-23', 5, 'Del modo de direccionamiento DIRECTO ABSOLUTO se puede decir que:',
   ['Especifica siempre el registro de propósito general en el que está el operando', 'Implica siempre un operando en memoria', 'Es muy normal que exista en un microprocesador, incluso varios tipos', 'No existe en instrucciones de bifurcación'], 'C',
-  'Tiene tres variantes: a memoria, a página base y a registro. A y B fallan porque describen solo una de ellas.');
+  'Tiene tres variantes: a memoria, a página base y a registro. {A} y {B} fallan porque describen solo una de ellas.');
 P('w18-24', 5, 'Comparando los direccionamientos directo relativo a registro base y el directo relativo a registro índice:',
   ['En ambos termina el registro base o índice modificado', 'En el relativo a registro base termina modificado el registro base y en el relativo a registro índice no', 'En ninguno de los dos termina modificado registro alguno', NINGUNA], 'D',
-  'Lo cierto es lo contrario de B: el que se modifica es el índice.', { g: 'baseindice' });
+  'Lo cierto es lo contrario de {B}: el que se modifica es el índice.', { g: 'baseindice' });
 P('w18-25', 5, 'Un repertorio de instrucciones de un computador se dice que es completo si puede realizar cualquier tarea computable:',
   ['Todos los repertorios de instrucciones completos son igual de eficaces (el tiempo que tardan en realizar la misma tarea coincide en todos ellos)', 'Cuantas más instrucciones tenga el repertorio de instrucciones más completo será', 'Puede haber repertorios con muy pocas instrucciones que sean completos y otros que con un número superior no lo sean', 'Los repertorios de instrucciones de muchos computadores no son completos porque tienen repertorios de pocas instrucciones'], 'C',
   'El número de instrucciones no determina si es completo.', { g: 'completo' });
 P('w18-26', 6, 'La capacidad de Acceso Directo a Memoria la tiene/n:',
   ['Un Controlador de Acceso Directo a Memoria (DMAC) exclusivamente', 'Un Procesador de E/S', 'Cualquier dispositivo de E/S moderno', NINGUNA], 'B',
-  'La tienen el DMAC y el procesador de E/S. A falla por «exclusivamente».', { g: 'otrosdma' });
+  'La tienen el DMAC y el procesador de E/S. {A} falla por «exclusivamente».', { g: 'otrosdma' });
 P('w18-27', 6, 'Una interrupción vectorizada:',
   ['Implica que el dispositivo que interrumpe suministre siempre la dirección donde comienza la rutina de tratamiento de la interrupción', 'Tiene siempre su vector de interrupción definido en las primeras posiciones del mapa de memoria del sistema', 'Implica que el dispositivo que interrumpe ejecute la Rutina de Tratamiento de la Interrupción', NINGUNA], 'D',
   'El dispositivo suministra <b>información relativa</b> a la dirección (el vector, que puede ser un índice en una tabla), no necesariamente la dirección misma. Compárala con 2015 nº 27.',
@@ -184,7 +184,7 @@ P('w18-29', 6, 'Un Controlador de Acceso Directo a Memoria (DMAC):',
 P('w18-30', 6, 'Un Controlador de Acceso Directo a Memoria:',
   ['No necesita provocar interrupciones', 'Unos necesitan provocar interrupciones y otros no', 'Necesita provocar interrupciones', NINGUNA], 'C',
   'Es la forma de avisar a la CPU de que la transferencia ha terminado.',
-  { duda: 'El tema dice que al acabar el bloque el DMAC avisa a la CPU con una interrupción (C). El esquema del curso 2026-27 matiza que activa INT «o no», según lo que diga el bloque de control, y eso apuntaría a la B. Pregúntalo en clase si puedes.' });
+  { duda: 'El tema dice que al acabar el bloque el DMAC avisa a la CPU con una interrupción ({C}). El esquema del curso 2026-27 matiza que activa INT «o no», según lo que diga el bloque de control, y eso apuntaría a la {B}. Pregúntalo en clase si puedes.' });
 
 /* ---------- FEBRERO 2019 ---------- */
 P('w19f-1', 1, 'En un Computador Von Neumann, las instrucciones y los datos se almacenan en la Memoria Principal, según:',
@@ -228,14 +228,14 @@ P('w19f-13', 3, 'Dado un módulo de memoria NOVRAM, además de las líneas de al
   'Store: RAM → EEPROM. Recall: EEPROM → RAM.', { g: 'novram' });
 P('w19f-14', 3, 'La traducción de direcciones de memoria principal a direcciones de memoria caché, asignación de espacio en caché y algoritmos de reemplazo:',
   ['Se resuelven siempre por software exclusivamente', 'Se resuelven siempre por hardware exclusivamente', 'Se resuelven por hardware la traducción de direcciones y los otros dos por software', 'No son necesarios en algunos sistemas con memoria caché'], 'B',
-  'En la caché, los tres mecanismos son hardware. La opción C describe la memoria virtual.', { g: 'cachehw' });
+  'En la caché, los tres mecanismos son hardware. La opción {C} describe la memoria virtual.', { g: 'cachehw' });
 P('w19f-15', 3, 'Dado un espacio de memoria con organización de 64 Kposiciones y 8 bits en cada posición. Se puede cubrir completamente:',
   ['Con 4 módulos de 32Kx4', 'Con 4 módulos de 8Kx8', 'Con 8 módulos de 8Kx4', NINGUNA], 'A',
-  'Dos por fila y dos filas de 32K. B y C solo dan 32Kx8.', { g: 'cubrir' });
+  'Dos por fila y dos filas de 32K. {B} y {C} solo dan 32Kx8.', { g: 'cubrir' });
 P('w19f-16', 4, 'Si un computador no tiene ningún circuito, ni combinacional ni secuencial, que realice una operación de división ¿cómo podrá realizarla?',
   ['Obligatoriamente debe utilizar un coprocesador', 'No podría realizarse nunca en ese procesador', 'Mediante un programa', NINGUNA], 'C',
   'Siempre queda la cuarta forma: un programa con restas y desplazamientos. El coprocesador es opcional, no obligatorio.',
-  { nota: 'Corregida: la plantilla de Wuolah marca la A, pero contradice los apuntes (Tema 4, 4.1, forma d: «mediante un programa»).' });
+  { nota: 'Corregida: la plantilla de Wuolah marca la {A}, pero contradice los apuntes (Tema 4, 4.1, forma d: «mediante un programa»).' });
 P('w19f-17', 4, 'Los biestables de estado aritmético (Z, O, C...) que forman parte del registro de estado:',
   ['Los utiliza como entrada la Unidad de Control exclusivamente', 'Los utiliza como entrada la Unidad Operativa exclusivamente', 'La Unidad Operativa, además de definir sus valores, también utiliza alguno/s de ellos como entrada', 'Define sus valores la Unidad de Control siempre'], 'C',
   'La UO usa el acarreo como entrada, por ejemplo en la suma con acarreo (múltiple precisión). La UC también los lee, para los saltos.', { g: 'biestables' });
@@ -250,7 +250,7 @@ P('w19f-20', 4, 'En un sistema computador, un coprocesador:',
   'Es una extensión lógica del modelo del programador: más instrucciones, registros y tipos de operando.', { g: 'copro' });
 P('w19f-21', 5, 'Dada una instrucción de un sistema computador:',
   ['Su campo Código de Operación especifica el tipo de operando que interviene en la operación', 'Su campo de Dirección especifica su formato', 'Los campos de Código de Operación y de Dirección siempre tienen el mismo tamaño', 'El número de bits del campo Código de Operación depende exclusivamente del número de operaciones posibles'], 'A',
-  'D falla porque el tamaño depende también de los modos de direccionamiento y los tipos de operando.', { g: 'instr' });
+  '{D} falla porque el tamaño depende también de los modos de direccionamiento y los tipos de operando.', { g: 'instr' });
 P('w19f-22', 5, 'El modo de direccionamiento directo absoluto a memoria, aparte de los accesos a memoria para buscar la instrucción:',
   ['Implica siempre un acceso a memoria más como mínimo', 'No implica más accesos a memoria nunca', 'Puede no implicar más accesos a memoria', NINGUNA], 'C',
   'En JMP 1000h la dirección va directa al PC, sin leer memoria.', { g: 'dirmem' });
@@ -301,13 +301,13 @@ P('w19s-6', 2, 'Una información del tipo dato, almacenada en memoria, con la co
 P('w19s-7', 2, 'Un sistema de representación numérica con bit implícito, implica:',
   ['Mantisa fracción', 'Mantisa entera', 'Nunca podría coincidir con la representación de una instrucción', 'Base 4, 8 ó 16'], 'A',
   'Exige mantisa fracción normalizada y base 2. En base 4, 8 o 16 el primer bit puede ser 0 aunque esté normalizada.',
-  { nota: 'La opción C es un error de transcripción de Wuolah (es la de la pregunta anterior).', g: 'implicito' });
+  { nota: 'La opción {C} es un error de transcripción de Wuolah (es la de la pregunta anterior).', g: 'implicito' });
 P('w19s-8', 2, '¿Cuál de los siguientes sistemas de representación de enteros tiene un bit exclusivamente para el signo?',
   ['El C2', 'El C1', 'El exceso Z', NINGUNA], 'D',
   'El único es el binario puro con signo (signo-magnitud).', { g: 'bitsigno' });
 P('w19s-9', 2, 'Dado el estándar IEEE 754 de simple precisión, cuando E = 11111111:',
   ['No representa un valor en la zona normalizada', 'Representa un valor en la zona normalizada', 'Únicamente puede representar + ó − ∞', NINGUNA], 'A',
-  'Con M = 0 es ±∞, y con M ≠ 0 es una indeterminación (NaN). Por eso C, con «únicamente», es falsa.');
+  'Con M = 0 es ±∞, y con M ≠ 0 es una indeterminación (NaN). Por eso {C}, con «únicamente», es falsa.');
 P('w19s-10', 2, 'Si la representación binaria 1 0 0 0 0 0 0 representa un polinomio generador en un código polinomial o redundante cíclico, ¿qué grado tiene ese polinomio generador?:',
   ['6', '8', '1', '7'], 'A',
   '7 bits → x<sup>6</sup>, grado 6.', { g: 'polinomio' });
@@ -325,7 +325,7 @@ P('w19s-14', 3, 'La asignación de espacio, en memoria principal con el mecanism
   'En memoria virtual asigna el sistema operativo (software). En la caché, hardware.', { g: 'mvhw' });
 P('w19s-15', 3, 'Dado un espacio de memoria con organización de 64 Kposiciones y 16 bits en cada posición. Se puede cubrir completamente:',
   ['Con 4 módulos de 32Kx4', 'Con 4 módulos de 8Kx16', 'Con 16 módulos de 8Kx4', NINGUNA], 'D',
-  'A da 32Kx16, B da 32Kx16 y C da 32Kx16. Las tres se quedan en la mitad.', { g: 'cubrir' });
+  '{A} da 32Kx16, {B} da 32Kx16 y {C} da 32Kx16. Las tres se quedan en la mitad.', { g: 'cubrir' });
 P('w19s-16', 4, 'De todas las formas posibles de realizar una operación en un sistema computador, y que se nombran a continuación, ¿cuál es la más lenta?:',
   ['Mediante un circuito secuencial con unidad de control propia', 'Mediante un circuito secuencial con la UC de la CPU', 'Mediante un programa', 'Mediante un circuito combinacional'], 'C',
   'El programa es siempre lo más lento y lo más barato en circuitería.', { g: 'formas' });
@@ -409,14 +409,14 @@ P('w25-11', 3, 'El mecanismo de Memoria Virtual, implica:',
 P('w25-12', 3, 'Sean dos sistemas computadores con memoria caché, en el primero, de las 1000 solicitudes de acceso a memoria todas se han hecho a M. Principal y a M. Caché, en el segundo, sólo 300 se hicieron a MP y los 700 restantes accesos quedaron en M. Caché:',
   ['En el primero su M. Caché no funciona', 'En el segundo su M. Caché tiene conexión serie', 'El primer caso tiene conexión serie', 'El primer caso no es posible'], 'B',
   'Si las 1000 van a los dos sitios, es paralela. Si a memoria principal solo llegan los fallos, es serie.',
-  { nota: 'En Wuolah la opción B está mal copiada («no funciona»). El texto es el del examen oficial.' });
+  { nota: 'En Wuolah la opción {B} está mal copiada («no funciona»). El texto es el del examen oficial.' });
 P('w25-13', 3, 'La organización de Memoria Entrelazada de orden inferior, implica:',
   ['Asociar posiciones de memoria consecutivas del Mapa al mismo módulo de memoria', 'Asociar posiciones de memoria no consecutivas al mismo módulo de memoria', 'Utilizar un único módulo de memoria para implementar toda la memoria del sistema computador', NINGUNA], 'B',
   'Los bits de <b>menos</b> peso eligen el banco, así que las direcciones consecutivas caen en bancos distintos y se pueden solapar los accesos.');
 P('w25-14', 4, 'Sea la representación binaria X = 1111 1111 en exceso 128 (2<sup>8−1</sup>), si se aplica una extensión de signo a m = 16 bits:',
   ['Resulta X’ = 0000 0000 1111 1111', 'Resulta X’ = 1000 0000 0111 1111', 'Resulta X’ = 0000 1111 1111 0000', NINGUNA], 'A',
   'Se mantiene el mismo exceso (128), así que se rellena con ceros.',
-  { duda: 'La B sería la correcta si el exceso pasara a ser 2<sup>15</sup>. La corrección oficial es la A: si no dicen que cambia, el exceso se conserva.' });
+  { duda: 'La {B} sería la correcta si el exceso pasara a ser 2<sup>15</sup>. La corrección oficial es la {A}: si no dicen que cambia, el exceso se conserva.' });
 P('w25-15', 2, 'Indica el valor decimal de la representación en binario natural con n bits 11……11:',
   ['2<sup>n−1</sup>', '2<sup>n</sup>', '2<sup>n</sup> − 1', '2<sup>n−1</sup> − 1'], 'C',
   'Es el máximo del rango. Con 3 bits: 111 = 7 = 2<sup>3</sup> − 1.');
@@ -439,7 +439,7 @@ P('w25-20', 5, 'Si durante el proceso de puesta en marcha de un sistema, el regi
 P('w25-21', 4, 'Sea la representación binaria 0,010111 sobre la que se aplican las tres técnicas de redondeo para n = 4 bits:',
   ['0,0101 sería el resultado aplicando redondeo p.d.', 'El resultado es diferente según la técnica aplicada', '0,0110 sería el resultado aplicando truncamiento', 'Con la técnica de truncamiento el error es de 0,0001'], 'B',
   'Truncar: 0,0101. Redondear (sobra 11): 0,0110. Truncar y bit a 1: 0,0101. El error del truncamiento es 0,000011.',
-  { nota: 'En Wuolah la opción C aparece como 0,0101, con lo que también sería cierta. El texto es el del examen oficial.' });
+  { nota: 'En Wuolah la opción {C} aparece como 0,0101, con lo que también sería cierta. El texto es el del examen oficial.' });
 P('w25-22', 6, 'En relación con las operaciones de Entrada/Salida:',
   ['Una transferencia de bloque implica un único byte', 'Una operación de E/S implica una o varias transferencias de bloque', 'Una transferencia elemental implica varios bytes', 'Una operación de E/S implica una única transferencia elemental'], 'B',
   'Operación de E/S ⊃ transferencias de bloque ⊃ transferencias elementales (un dato cada una).');

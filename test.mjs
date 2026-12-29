@@ -19,6 +19,9 @@ const etiquetas = (html) => {
   }
   assert.deepEqual(pila, [], `etiqueta sin cerrar: ${html.slice(0, 80)}`);
 };
+// En estas, la letra suelta es una variable, un biestable o la preposición «A».
+const sinSerOpcion = new Set(['m1-1', 'm4-1', 'w14-3', 'w14-14', 'w14-19', 'w16-3', 'w16-19', 'w17-3', 'w18-11', 'w19f-2', 'w19f-19',
+  'w19s-2', 'w25-3', 'n1-5', 'n1-13', 'n3-20', 'n5-11']);
 for (const p of PREGUNTAS) {
   assert.match(p.id, /^(m[1-6]|n[1-6]|w\d\d[fs]?)-\d+$/);
   assert.ok(TEMAS[p.t], p.id);
@@ -26,6 +29,10 @@ for (const p of PREGUNTAS) {
   assert.ok(p.r >= 0 && p.r < 4, `${p.id}: respuesta`);
   assert.ok(p.q && p.e, `${p.id}: falta texto`);
   [p.q, p.e, p.duda, p.nota, ...p.o].filter(Boolean).forEach(etiquetas);
+  // Las opciones salen mezcladas: nada puede depender de su sitio y las letras van como {A}.
+  p.o.forEach((o) => assert.doesNotMatch(o, /anteriores|\b[a-d]\)/, `${p.id}: opción que depende del orden`));
+  if (!sinSerOpcion.has(p.id)) [p.e, p.duda, p.nota].filter(Boolean).forEach((s) =>
+    assert.doesNotMatch(s, /(?<![{\p{L}\d])[A-D](?![}\p{L}\d])/u, `${p.id}: letra de opción sin llaves`));
 }
 for (const k of Object.keys(EXAMENES)) {
   assert.equal(PREGUNTAS.filter((p) => p.id.startsWith(`${k}-`)).length, k === 'w25' ? 25 : 30, k);
